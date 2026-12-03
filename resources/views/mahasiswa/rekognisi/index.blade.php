@@ -48,16 +48,22 @@
             </p>
         </div>
         <div class="flex-shrink-0">
-            <a href="{{ route('mahasiswa.rekognisi.create') }}" class="btn text-white rounded-pill px-4 py-2 fw-bold shadow-sm w-100 w-sm-auto text-center" style="background-color: #2b3990; border: none; font-size: 14px;">
-                <i class="bi bi-plus-lg me-1"></i> Ajukan Mata Kuliah
+            <a href="{{ route('mahasiswa.rekognisi.create') }}" class="btn text-white rounded-pill px-4 py-2 fw-bold shadow-sm w-100 w-sm-auto text-center d-inline-flex align-items-center justify-content-center gap-1.5" style="background-color: #2b3990; border: none; font-size: 14px;">
+                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4" />
+                </svg>
+                <span>Ajukan Mata Kuliah</span>
             </a>
         </div>
     </div>
 
     {{-- Alert Notifikasi Sukses --}}
     @if(session('success'))
-        <div class="alert alert-success rounded-4 border-0 shadow-sm mb-4 fw-semibold small fs-sm-6">
-            {{ session('success') }}
+        <div class="alert alert-success rounded-4 border-0 shadow-sm mb-4 fw-semibold small fs-sm-6 d-flex align-items-center gap-2">
+            <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" class="flex-shrink-0" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75L11.25 15 15 9.75M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+            </svg>
+            <span>{{ session('success') }}</span>
         </div>
     @endif
 
@@ -98,8 +104,11 @@
                             <td class="py-3 px-3 text-center text-nowrap">
                                 @if($item->bukti_pendukung)
                                     <a href="{{ asset('storage/' . $item->bukti_pendukung) }}" download 
-                                       class="btn btn-sm btn-outline-primary rounded-pill px-3 py-1 fw-bold fs-7">
-                                        Download Dokumen
+                                       class="btn btn-sm btn-outline-primary rounded-pill px-3 py-1 fw-bold fs-7 d-inline-flex align-items-center gap-1">
+                                        <svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+                                            <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" />
+                                        </svg>
+                                        <span>Download Dokumen</span>
                                     </a>
                                 @else
                                     <span class="text-muted small fst-italic">Tidak ada</span>
@@ -119,8 +128,11 @@
                                     <form action="{{ route('mahasiswa.rekognisi.destroy', $item->id) }}" method="POST" class="d-inline" onsubmit="return confirm('Apakah Anda yakin ingin membatalkan/menghapus pengajuan mata kuliah ini?')">
                                         @csrf
                                         @method('DELETE')
-                                        <button type="submit" class="btn btn-sm btn-outline-danger rounded-pill px-3 py-1 fw-bold fs-7">
-                                            Hapus
+                                        <button type="submit" class="btn btn-sm btn-outline-danger rounded-pill px-3 py-1 fw-bold fs-7 d-inline-flex align-items-center gap-1">
+                                            <svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+                                                <path stroke-linecap="round" stroke-linejoin="round" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" />
+                                            </svg>
+                                            <span>Hapus</span>
                                         </button>
                                     </form>
                                 @else

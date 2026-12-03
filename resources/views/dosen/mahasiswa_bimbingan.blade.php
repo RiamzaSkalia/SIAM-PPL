@@ -36,7 +36,6 @@
                 <tbody>
                     @foreach ($daftarMahasiswa as $item)
                         @php
-                            // Menangani jika $item berupa model Mahasiswa langsung atau objek plotting/bimbingan
                             $mhs = $item->mahasiswa ?? $item;
                             $idMhs = $mhs->id ?? $item->mahasiswa_id ?? $item->id ?? null;
                             $namaMhs = $mhs->nama_mahasiswa
@@ -81,9 +80,13 @@
                             </td>
                             <td class="py-3 px-3 text-end">
                                 <a href="{{ $detailUrl }}"
-                                   class="btn btn-sm text-white rounded-3 px-3 py-1 fw-semibold"
+                                   class="btn btn-sm text-white rounded-3 px-3 py-1 fw-semibold d-inline-flex align-items-center gap-1"
                                    style="background-color: #2b3990; font-size: 12px;">
-                                    Lihat Detail
+                                    <svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+                                        <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
+                                        <path stroke-linecap="round" stroke-linejoin="round" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z" />
+                                    </svg>
+                                    <span>Lihat Detail</span>
                                 </a>
                             </td>
                         </tr>

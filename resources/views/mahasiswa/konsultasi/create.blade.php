@@ -6,8 +6,11 @@
         <h3 class="fw-bold m-0 fs-4 fs-md-3" style="color: #2b3990;">Tambah Log Bimbingan</h3>
         <p class="text-muted small fs-md-6 m-0 mt-1">Catat sesi konsultasi Anda bersama Dosen Pembimbing Lapangan</p>
     </div>
-    <a href="{{ route('mahasiswa.konsultasi.index') }}" class="btn btn-outline-secondary rounded-pill px-4 py-2 fw-bold text-center" style="font-size: 14px;">
-        <i class="bi bi-arrow-left me-1"></i> Lihat Riwayat
+    <a href="{{ route('mahasiswa.konsultasi.index') }}" class="btn btn-outline-secondary rounded-pill px-4 py-2 fw-bold text-center d-inline-flex align-items-center justify-content-center gap-1" style="font-size: 14px;">
+        <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M10.5 19.5L3 12m0 0l7.5-7.5M3 12h18" />
+        </svg>
+        <span>Lihat Riwayat</span>
     </a>
 </div>
 
@@ -71,8 +74,11 @@
 
         <div class="d-flex flex-column-reverse flex-sm-row justify-content-end gap-2 gap-sm-3 mt-4 pt-3 border-top">
             <a href="{{ route('mahasiswa.konsultasi.index') }}" class="btn btn-light rounded-pill px-4 py-2 fw-bold text-center w-100 w-sm-auto" style="font-size: 15px;">Batal</a>
-            <button type="submit" class="btn text-white rounded-pill px-5 py-2 fw-bold w-100 w-sm-auto" style="background-color: #3b31b2; font-size: 15px;">
-                💾 Simpan Log Bimbingan
+            <button type="submit" class="btn text-white rounded-pill px-5 py-2 fw-bold w-100 w-sm-auto d-inline-flex align-items-center justify-content-center gap-1.5" style="background-color: #3b31b2; font-size: 15px;">
+                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M8 7H5a2 2 0 00-2 2v9a2 2 0 002 2h14a2 2 0 002-2V9a2 2 0 00-2-2h-3m-1 4l-3 3m0 0l-3-3m3 3V4" />
+                </svg>
+                <span>Simpan Log Bimbingan</span>
             </button>
         </div>
     </form>

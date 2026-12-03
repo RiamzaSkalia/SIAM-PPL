@@ -18,7 +18,7 @@ use App\Http\Controllers\Dosen\VerifikasiController;
 use App\Http\Controllers\Dosen\RekognisiController as DosenRekognisiController;
 use App\Http\Controllers\Pamong\RegisterController;
 
-Route::get('/', fn () => redirect()->route('login'));
+Route::get('/', fn () => view('landing'));
 
 // Auth Routes
 Route::controller(AuthController::class)->group(function () {
@@ -143,8 +143,8 @@ Route::middleware(['auth'])->group(function () {
 
         Route::get('/mahasiswa-bimbingan', [DosenDashboardController::class, 'mahasiswaBimbingan'])->name('mahasiswa.bimbingan');
         Route::get('/mahasiswa-bimbingan/{id}', [DosenDashboardController::class, 'detailMahasiswa'])->name('mahasiswa.detail');
+        Route::get('/mahasiswa-bimbingan/{id}/cetak', [DosenDashboardController::class, 'cetakKartu'])->name('mahasiswa.cetak');
 
-        // Route Monitoring & Update Rekognisi Matkul Mahasiswa oleh DPL
         // Route Monitoring & Detail Rekognisi Mahasiswa oleh DPL
 Route::get('/rekognisi', [DosenRekognisiController::class, 'index'])->name('rekognisi.index');
 Route::put('/rekognisi/update/{id}', [DosenRekognisiController::class, 'update'])->name('rekognisi.update');

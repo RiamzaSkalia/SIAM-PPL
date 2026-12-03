@@ -40,12 +40,15 @@
     <div class="min-w-0">
         <h3 class="fw-bold m-0 fs-4 fs-md-3 text-break" style="color: #2b3990;">Selamat Datang, {{ $namaDosen }}!</h3>
         <p class="text-muted m-0 mt-1 small fs-md-6">
-            Ringkasan Bimbingan Asistensi Mengajar — Periode Aktif:
+            Ringkasan Bimbingan Asistensi Mengajar &middot; Periode Aktif:
             <strong class="text-dark">{{ $periodeLabel }}</strong>
         </p>
     </div>
-    <span class="badge bg-primary px-3 py-2 rounded-pill shadow-sm text-nowrap" style="font-size: 13px;">
-        📅 {{ \Carbon\Carbon::now()->translatedFormat('l, d F Y') }}
+    <span class="badge bg-primary px-3 py-2 rounded-pill shadow-sm text-nowrap d-inline-flex align-items-center gap-1" style="font-size: 13px;">
+        <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" />
+        </svg>
+        <span>{{ \Carbon\Carbon::now()->translatedFormat('l, d F Y') }}</span>
     </span>
 </div>
 
@@ -57,7 +60,9 @@
                 <small class="text-muted fw-bold d-block" style="font-size: 11px;">MAHASISWA BIMBINGAN</small>
                 <h3 class="fw-bold m-0 mt-1 text-primary">{{ $jmlMahasiswa }}</h3>
             </div>
-            <i class="bi bi-people-fill fs-2 text-primary-subtle ms-2"></i>
+            <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.8" class="text-primary-emphasis ms-2 flex-shrink-0" viewBox="0 0 24 24" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z" />
+            </svg>
         </div>
     </div>
     <div class="col-6 col-lg-3">
@@ -66,7 +71,9 @@
                 <small class="text-muted fw-bold d-block" style="font-size: 11px;">TOTAL LOG BIMBINGAN</small>
                 <h3 class="fw-bold m-0 mt-1 text-success">{{ $jmlTotalLog }}</h3>
             </div>
-            <i class="bi bi-journal-check fs-2 text-success-subtle ms-2"></i>
+            <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.8" class="text-success-emphasis ms-2 flex-shrink-0" viewBox="0 0 24 24" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+            </svg>
         </div>
     </div>
     <div class="col-6 col-lg-3">
@@ -75,7 +82,9 @@
                 <small class="text-muted fw-bold d-block" style="font-size: 11px;">MENUNGGU VERIFIKASI</small>
                 <h3 class="fw-bold m-0 mt-1 text-warning">{{ $jmlMenunggu }}</h3>
             </div>
-            <i class="bi bi-hourglass-split fs-2 text-warning-subtle ms-2"></i>
+            <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.8" class="text-warning-emphasis ms-2 flex-shrink-0" viewBox="0 0 24 24" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M12 6v6h4.5m4.5 0a9 9 0 11-18 0 9 9 0 0118 0z" />
+            </svg>
         </div>
     </div>
     <div class="col-6 col-lg-3">
@@ -84,7 +93,9 @@
                 <small class="text-muted fw-bold d-block" style="font-size: 11px;">LOG DISETUJUI</small>
                 <h3 class="fw-bold m-0 mt-1 text-info">{{ $jmlDisetujui }}</h3>
             </div>
-            <i class="bi bi-patch-check-fill fs-2 text-info-subtle ms-2"></i>
+            <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.8" class="text-info-emphasis ms-2 flex-shrink-0" viewBox="0 0 24 24" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75L11.25 15 15 9.75M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+            </svg>
         </div>
     </div>
 </div>
@@ -125,17 +136,22 @@
     <div class="col-12 col-lg-6">
         <div class="p-3 p-md-4 bg-white rounded-4 shadow-sm h-100 d-flex flex-column justify-content-between">
             <div>
-                <h6 class="fw-bold mb-3 text-danger">⚠️ PERINGATAN & TINDAK LANJUT BIMBINGAN</h6>
+                <h6 class="fw-bold mb-3 text-danger d-inline-flex align-items-center gap-1.5">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M12 9v3.75m-9.303 3.376c-.866 1.5.217 3.374 1.948 3.374h14.71c1.73 0 2.813-1.874 1.948-3.374L13.949 3.378c-.866-1.5-3.032-1.5-3.898 0L2.697 16.126zM12 15.75h.007v.008H12v-.008z" />
+                    </svg>
+                    <span>PERINGATAN &amp; TINDAK LANJUT BIMBINGAN</span>
+                </h6>
                 <ul class="list-unstyled mb-4" style="font-size: 14px;">
                     @if($jmlMenunggu > 0)
                         <li class="mb-2">
-- <strong>{{ $jmlMenunggu }} Log Konsultasi menunggu validasi Anda</strong>
+                            <strong>{{ $jmlMenunggu }} Log Konsultasi menunggu validasi Anda</strong>
                             <br><small class="text-muted">(Segera tinjau catatan bimbingan mahasiswa agar progres mereka berjalan lancar)</small>
                         </li>
                     @endif
                     @if($mhsBelumLayak > 0)
                         <li class="mb-2">
-- <strong>{{ $mhsBelumLayak }} Mahasiswa bimbingan belum memenuhi minimal 5 sesi validasi</strong>
+                            <strong>{{ $mhsBelumLayak }} Mahasiswa bimbingan belum memenuhi minimal 5 sesi validasi</strong>
                             <br><small class="text-muted">(Pantau frekuensi konsultasi rutin sebelum batas cetak kartu)</small>
                         </li>
                     @endif
@@ -146,8 +162,11 @@
             </div>
             <div>
                 <a href="{{ Route::has('dosen.mahasiswa.bimbingan') ? route('dosen.mahasiswa.bimbingan') : '#' }}"
-                   class="btn btn-outline-primary rounded-pill btn-sm px-3 py-2 fw-bold">
-                    👥 Buka Mahasiswa Bimbingan
+                   class="btn btn-outline-primary rounded-pill btn-sm px-3 py-2 fw-bold d-inline-flex align-items-center gap-1.5">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z" />
+                    </svg>
+                    <span>Buka Mahasiswa Bimbingan</span>
                 </a>
             </div>
         </div>
@@ -170,9 +189,9 @@
                     @endphp
                     <li class="mb-2 pb-2 border-bottom d-flex justify-content-between align-items-start gap-2">
                         <div>
-- <strong>{{ $namaMhs }}</strong>
+                            <strong>{{ $namaMhs }}</strong>
                             <span class="text-muted">({{ $namaSekolah }})</span>
-                            <br><small class="text-muted">Konsul — Status: {{ ucfirst($statusVal) }} oleh {{ $namaDosen }}</small>
+                            <br><small class="text-muted">Konsul &middot; Status: {{ ucfirst($statusVal) }} oleh {{ $namaDosen }}</small>
                         </div>
                         @if(strtolower($statusVal) === 'menunggu' && isset($item->id) && Route::has('dosen.konsultasi.verify'))
                             <a href="{{ route('dosen.konsultasi.verify', $item->id) }}"

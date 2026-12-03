@@ -12,14 +12,20 @@
 
     {{-- Alert Notifikasi --}}
     @if(session('success'))
-        <div class="alert alert-success rounded-4 border-0 shadow-sm mb-4 fw-semibold">
-            {{ session('success') }}
+        <div class="alert alert-success rounded-4 border-0 shadow-sm mb-4 fw-semibold d-flex align-items-center gap-2">
+            <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" class="flex-shrink-0" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+            </svg>
+            <span>{{ session('success') }}</span>
         </div>
     @endif
 
     @if(session('error'))
-        <div class="alert alert-danger rounded-4 border-0 shadow-sm mb-4 fw-semibold">
-            {{ session('error') }}
+        <div class="alert alert-danger rounded-4 border-0 shadow-sm mb-4 fw-semibold d-flex align-items-center gap-2">
+            <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" class="flex-shrink-0" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M12 9v3.75m9-.75a9 9 0 11-18 0 9 9 0 0118 0zm-9 3.75h.008v.008H12v-.008z" />
+            </svg>
+            <span>{{ session('error') }}</span>
         </div>
     @endif
 
@@ -69,8 +75,11 @@
                 <a href="{{ route('mahasiswa.rekognisi.index') }}" class="btn btn-secondary rounded-pill px-4 fw-bold">
                     Batal
                 </a>
-                <button type="submit" class="btn text-white rounded-pill px-4 fw-bold" style="background-color: #2b3990; border: none;">
-                    Ajukan Mata Kuliah Rekognisi
+                <button type="submit" class="btn text-white rounded-pill px-4 fw-bold d-inline-flex align-items-center gap-1.5" style="background-color: #2b3990; border: none;">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4" />
+                    </svg>
+                    <span>Ajukan Mata Kuliah Rekognisi</span>
                 </button>
             </div>
         </form>

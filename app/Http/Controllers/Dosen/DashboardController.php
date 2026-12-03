@@ -137,4 +137,47 @@ class DashboardController extends Controller
             'statusMemenuhi'
         ));
     }
+
+    public function cetakKartu($id)
+    {
+        $dosen = $this->getDosen();
+        $mahasiswa = Mahasiswa::findOrFail($id);
+
+        $mhsPlottingIds = DB::table('plotting_mahasiswa')
+            ->where('mahasiswa_id', $id)
+            ->pluck('plotting_id');
+
+        $konsultasis = Konsultasi::whereIn('plotting_id', $mhsPlottingIds)
+            ->where('status_validasi', 'disetujui')
+            ->latest()
+            ->get();
+
+        $konsultasiList = $konsultasis;
+        $jumlahBimbingan = $konsultasis->count();
+        $statusMemenuhi = $jumlahBimbingan >= 5;
+
+        if (! $statusMemenuhi) {
+            return redirect()
+                ->route('dosen.mahasiswa.detail', $id)
+                ->with('error', 'Mahasiswa belum memenuhi minimal 5 sesi bimbingan yang disetujui untuk mencetak kartu.');
+        }
+
+        $viewName = 'mahasiswa.kartu_konsultasi_pdf';
+        $data = compact(
+            'dosen',
+            'mahasiswa',
+            'konsultasis',
+            'konsultasiList',
+            'jumlahBimbingan',
+            'statusMemenuhi'
+        );
+
+        if (class_exists(\Barryvdh\DomPDF\Facade\Pdf::class)) {
+            $pdf = \Barryvdh\DomPDF\Facade\Pdf::loadView($viewName, $data);
+
+            return $pdf->stream('kartu-bimbingan-' . ($mahasiswa->nim ?? $mahasiswa->id) . '.pdf');
+        }
+
+        return view($viewName, $data);
+    }
 }
