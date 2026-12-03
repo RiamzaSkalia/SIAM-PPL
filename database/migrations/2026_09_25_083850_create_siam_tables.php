@@ -53,10 +53,10 @@ return new class extends Migration
 
         Schema::create('guru_pamong', function (Blueprint $table) {
             $table->id();
-            $table->foreignId('user_id')->constrained('users')->onDelete('cascade');
-            $table->foreignId('sekolah_id')->nullable()->constrained('sekolah_mitra')->onDelete('set null');
-            $table->string('nip_nik')->unique();
+            $table->foreignId('user_id')->nullable()->constrained('users')->nullOnDelete();
+            $table->foreignId('sekolah_id')->constrained('sekolah_mitra')->cascadeOnDelete();
             $table->string('nama_guru_pamong');
+            $table->string('nip')->nullable();
             $table->string('no_hp')->nullable();
             $table->timestamps();
         });

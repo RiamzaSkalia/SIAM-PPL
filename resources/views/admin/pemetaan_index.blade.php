@@ -31,35 +31,40 @@
 <div class="p-3" style="background-color: #f7ede2; border-radius: 12px;">
     <h6 class="fw-bold mb-3"><i class="bi bi-diagram-3-fill"></i> Alokasi Mahasiswa ke Sekolah Mitra, Guru Pamong, dan Dosen Pembimbing (PILKOM ULM)</h6>
     
-    {{-- Filter & Action Bar Responsif --}}
-    <form action="{{ route('admin.pemetaan.index') }}" method="GET" class="row g-2 align-items-center mb-3">
-        <div class="col-12 col-md-6 col-xl-3">
-            <input type="text" name="search" class="search-input w-100" placeholder="🔍 Cari Sekolah / Dosen / Mhs..." value="{{ request('search') }}">
-        </div>
-        <div class="col-12 col-sm-6 col-md-3 col-xl-3">
-            <select name="periode_id" class="form-select rounded-pill py-2" onchange="this.form.submit()">
-                <option value="">-- Semua Periode --</option>
+    {{-- Filter Dropdown (Periode & Jenjang) & Action Bar Responsif --}}
+    <form action="{{ route('admin.pemetaan.index') }}" method="GET" class="d-flex flex-wrap align-items-center justify-content-between gap-2 mb-3">
+        {{-- Bagian Kiri: Filter Dropdown --}}
+        <div class="d-flex flex-wrap align-items-center gap-2 flex-grow-1 flex-md-grow-0">
+            <select name="periode_id" 
+                    class="form-select rounded-pill border-0 fw-semibold shadow-sm" 
+                    style="background-color: #cbcfef; color: #2b3990; font-size: 13.5px; padding: 7px 34px 7px 16px; min-width: 195px; width: auto;" 
+                    onchange="this.form.submit()">
+                <option value="">📅 Semua Periode</option>
                 @foreach($periodeList as $p)
                     <option value="{{ $p->id }}" {{ request('periode_id') == $p->id ? 'selected' : '' }}>{{ $p->nama_periode }}</option>
                 @endforeach
             </select>
-        </div>
-        <div class="col-12 col-sm-6 col-md-3 col-xl-2">
-            <select name="jenjang" class="form-select rounded-pill py-2" onchange="this.form.submit()">
-                <option value="">Jenjang: Semua</option>
+
+            <select name="jenjang" 
+                    class="form-select rounded-pill border-0 fw-semibold shadow-sm" 
+                    style="background-color: #cbcfef; color: #2b3990; font-size: 13.5px; padding: 7px 34px 7px 16px; min-width: 175px; width: auto;" 
+                    onchange="this.form.submit()">
+                <option value="">🏫 Semua Jenjang</option>
                 <option value="SMP/MTS" {{ request('jenjang') == 'SMP/MTS' ? 'selected' : '' }}>SMP/MTS</option>
                 <option value="SMA/MA" {{ request('jenjang') == 'SMA/MA' ? 'selected' : '' }}>SMA/MA/SMK</option>
             </select>
         </div>
-        <div class="col-12 col-xl-4 d-flex flex-wrap align-items-stretch justify-content-xl-end gap-2">
+
+        {{-- Bagian Kanan: Tombol Export & Tambah --}}
+        <div class="d-flex flex-wrap align-items-center gap-2">
             <a href="{{ route('admin.pemetaan.pdf') }}" target="_blank"
-               class="btn btn-danger rounded-pill px-3 py-2 fw-bold shadow-sm d-inline-flex align-items-center justify-content-center text-nowrap flex-fill flex-sm-grow-0"
-               style="line-height: 1.2;">
+               class="btn btn-danger rounded-pill px-3 py-2 fw-bold shadow-sm d-inline-flex align-items-center justify-content-center text-nowrap"
+               style="font-size: 13.5px; line-height: 1.2;">
                 📄 Export PDF
             </a>
             <a href="{{ route('admin.pemetaan.create') }}" 
-               class="btn-tambah px-3 py-2 d-inline-flex align-items-center justify-content-center text-nowrap flex-fill flex-sm-grow-0"
-               style="line-height: 1.2;">
+               class="btn-tambah px-3 py-2 d-inline-flex align-items-center justify-content-center text-nowrap"
+               style="font-size: 13.5px; line-height: 1.2;">
                 + Plotting Baru
             </a>
         </div>
@@ -67,7 +72,7 @@
 
     {{-- Tabel Pemetaan Responsif --}}
     <div class="table-responsive">
-        <table class="table table-custom align-middle text-start" style="min-width: 1000px;">
+        <table class="table table-custom datatable-siam align-middle text-start" style="min-width: 1000px;">
             <thead>
                 <tr class="text-center text-nowrap">
                     <th width="4%">NO</th>
@@ -79,7 +84,7 @@
                 </tr>
             </thead>
             <tbody>
-                @forelse($plotting as $index => $item)
+                @foreach($plotting as $index => $item)
                 @php
                     $ditempatkan = $item->mahasiswa->count();
                     $kuota = $item->sekolah->kuota ?? 0;
@@ -137,13 +142,7 @@
                         </div>
                     </td>
                 </tr>
-                @empty
-                <tr>
-                    <td colspan="6" class="py-4 text-center text-muted">
-                        Belum ada data pemetaan bimbingan. Klik <b>+ Plotting Baru</b> untuk menambahkan.
-                    </td>
-                </tr>
-                @endforelse
+                @endforeach
             </tbody>
         </table>
     </div>

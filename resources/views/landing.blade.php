@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>SIAM — Peta Halaman, Role &amp; Simulasi Interaktif</title>
+    <title>SIAM — Sistem Informasi Monitoring &amp; Kartu Konsultasi Asistensi Mengajar</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -58,7 +58,6 @@
             'admin' => 'admin.dashboard',
             'dosen' => 'dosen.dashboard',
             'mahasiswa' => 'mahasiswa.dashboard',
-            'gupam' => 'pamong.dashboard',
             default => null,
         };
         $dashboardUrl = ($dashboardRoute && \Illuminate\Support\Facades\Route::has($dashboardRoute))
@@ -68,7 +67,6 @@
             'admin' => 'Admin',
             'dosen' => 'Dosen Pembimbing',
             'mahasiswa' => 'Mahasiswa',
-            'gupam' => 'Guru Pamong',
             default => strtoupper($authRole ?: 'Akun'),
         };
     @endphp
@@ -113,15 +111,13 @@
                             <span class="block text-[10px] text-amber-200 leading-none">{{ $roleLabel }}</span>
                         </span>
                     </a>
-                    <form method="POST" action="{{ route('logout') }}" class="inline">
-                        @csrf
-                        <button
-                            type="submit"
-                            class="px-3.5 py-2 rounded-full bg-siamGold hover:bg-siamGoldHover text-siamIndigo font-extrabold text-xs shadow-xs transition-smooth cursor-pointer"
-                        >
-                            Keluar
-                        </button>
-                    </form>
+                    <button
+                        type="button"
+                        onclick="openLandingLogoutModal()"
+                        class="px-3.5 py-2 rounded-full bg-siamGold hover:bg-siamGoldHover text-siamIndigo font-extrabold text-xs shadow-xs transition-smooth cursor-pointer"
+                    >
+                        Keluar
+                    </button>
                 @else
                     <a
                         href="{{ route('login') }}"
@@ -186,20 +182,18 @@
                     >
                         Buka Dashboard
                     </a>
-                    <form method="POST" action="{{ route('logout') }}">
-                        @csrf
-                        <button
-                            type="submit"
-                            class="w-full text-center px-4 py-2.5 rounded-2xl text-sm font-bold bg-white/10 hover:bg-white/20 text-white cursor-pointer"
-                        >
-                            Keluar / Log Out
-                        </button>
-                    </form>
+                    <button
+                        type="button"
+                        onclick="openLandingLogoutModal()"
+                        class="w-full text-center px-4 py-2.5 rounded-2xl text-sm font-bold bg-white/10 hover:bg-white/20 text-white cursor-pointer"
+                    >
+                        Keluar / Log Out
+                    </button>
                 </div>
             @else
                 <a
                     href="{{ route('login') }}"
-                    class="mobile-nav-item block w-full text-left px-4 py-2.5 rounded-2xl text-sm font-extrabold bg-siamGold text-siamIndigo mt-1"
+                    class="mobile-nav-item block w-full text-center px-4 py-2.5 rounded-2xl text-sm font-extrabold bg-siamGold text-siamIndigo mt-1"
                 >
                     Masuk / Login
                 </a>
@@ -285,7 +279,7 @@
                             <div>
                                 <h2 class="font-bold text-base text-white">Sinkronisasi Mahasiswa, Dosen &amp; Admin</h2>
                                 <p class="text-xs sm:text-sm text-slate-200 mt-1 leading-relaxed">
-                                    Perubahan status verifikasi, akumulasi SKS, dan kelayakan cetak saling terhubung antarhalaman dan antar-role.
+                                    Data guru pamong sekolah mitra, status verifikasi log, akumulasi SKS, dan kelayakan cetak saling terhubung antarhalaman dan antar-role.
                                 </p>
                             </div>
                         </div>
@@ -310,7 +304,7 @@
                             <strong>SIAM</strong> (<em>Sistem Informasi Monitoring dan Kartu Konsultasi Asistensi Mengajar Berbasis Web</em>) adalah aplikasi web untuk mengelola proses konsultasi bimbingan asistensi mengajar antara mahasiswa dan dosen pembimbing secara terstruktur dan terdokumentasi.
                         </p>
                         <p class="text-sm sm:text-base text-slate-600 leading-relaxed">
-                            Sistem ini mencakup pencatatan log konsultasi, umpan balik dan persetujuan dosen, pemeriksaan kelayakan cetak kartu konsultasi (&ge; 5 sesi disetujui), unggah dokumen pendukung, serta pengajuan mata kuliah rekognisi beserta pengaturan batas maksimal SKS.
+                            Sistem ini mencakup pencatatan log konsultasi, umpan balik dan persetujuan dosen, pemeriksaan kelayakan cetak kartu konsultasi (&ge; 5 sesi disetujui), unggah dokumen pendukung, pengelolaan data guru pamong sekolah mitra, serta pengajuan mata kuliah rekognisi beserta pengaturan batas maksimal SKS.
                         </p>
                     </div>
 
@@ -324,8 +318,8 @@
                             <p class="text-xs sm:text-sm font-semibold text-siamIndigo">Cetak / unduh PDF otomatis saat &ge; 5 sesi disetujui.</p>
                         </div>
                         <div class="p-4 rounded-2xl bg-siamCream border border-amber-200/80">
-                            <p class="text-xs font-extrabold uppercase text-siamBlue mb-1">03 &bull; Dokumen Pendukung</p>
-                            <p class="text-xs sm:text-sm font-semibold text-siamIndigo">Unggah berkas pendukung.</p>
+                            <p class="text-xs font-extrabold uppercase text-siamBlue mb-1">03 &bull; Dokumen &amp; Pamong</p>
+                            <p class="text-xs sm:text-sm font-semibold text-siamIndigo">Unggah berkas pendukung dan kelola identitas guru pamong.</p>
                         </div>
                         <div class="p-4 rounded-2xl bg-siamCream border border-amber-200/80">
                             <p class="text-xs font-extrabold uppercase text-siamBlue mb-1">04 &bull; Rekognisi &amp; SKS</p>
@@ -398,7 +392,7 @@
                             Peta Seluruh Halaman per Role
                         </h2>
                         <p class="text-sm sm:text-base text-slate-600 mt-1">
-                            Pilih filter role (Mahasiswa, Dosen Pembimbing, atau Admin) lalu klik kartu halaman untuk melihat detail rute, fitur, dan aturannya.
+                            Pilih filter role (Mahasiswa, Dosen Pembimbing, atau Admin) lalu klik kartu halaman untuk melihat detail fitur dan aturannya.
                         </p>
                     </div>
 
@@ -586,18 +580,18 @@
 
                     <div class="rounded-3xl bg-white border border-amber-200/80 siam-card p-5 space-y-2.5">
                         <span class="inline-block px-2.5 py-1 rounded-full text-xs font-extrabold bg-amber-100 text-amber-950">
-                            Pemetaan &amp; Dokumen
+                            Pemetaan, Pamong &amp; Dokumen
                         </span>
                         <h3 class="font-extrabold text-base text-siamIndigo">Admin &harr; Mahasiswa &amp; Dosen</h3>
                         <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
-                            Admin mengatur data master, pemetaan bimbingan, dan rekap rekognisi/PDF &rarr; Mahasiswa &amp; Dosen mengakses data bimbingan serta dokumen pendukung yang terhubung.
+                            Admin mengatur data master &amp; pemetaan bimbingan &rarr; Mahasiswa mengisi data guru pamong sekolah mitra &rarr; Data pamong, dokumen, dan rekap otomatis terhubung ke Dosen &amp; Admin.
                         </p>
                     </div>
                 </div>
             </div>
         </section>
 
-        <!-- ======================== 5. PANDUAN & CHECKLIST PRA-HOSTING (#panduan) ======================== -->
+        <!-- ======================== 5. PANDUAN (#panduan) ======================== -->
         <section id="panduan" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16 space-y-10">
             <div class="space-y-5">
                 <div>
@@ -615,9 +609,9 @@
                 <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
                     <div class="rounded-3xl bg-white border border-amber-200/80 siam-card p-5 space-y-2">
                         <p class="text-xs font-extrabold uppercase text-siamBlue">Panduan 01 &bull; Mahasiswa</p>
-                        <h3 class="font-extrabold text-base text-siamIndigo">Catat Log, Upload Dokumen &amp; Cetak Kartu</h3>
+                        <h3 class="font-extrabold text-base text-siamIndigo">Lengkapi Pamong, Catat Log &amp; Cetak Kartu</h3>
                         <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
-                            Isi log konsultasi, unggah dokumen pendukung, ajukan mata kuliah rekognisi, dan cek kelayakan cetak kartu konsultasi (&ge; 5 sesi disetujui).
+                            Isi data guru pamong sekolah mitra, catat log konsultasi, unggah dokumen pendukung, ajukan mata kuliah rekognisi, dan cek kelayakan cetak kartu konsultasi (&ge; 5 sesi disetujui).
                         </p>
                     </div>
 
@@ -625,7 +619,7 @@
                         <p class="text-xs font-extrabold uppercase text-siamBlue">Panduan 02 &bull; Dosen Pembimbing</p>
                         <h3 class="font-extrabold text-base text-siamIndigo">Verifikasi Sesi, Atur Batas SKS &amp; Rekognisi</h3>
                         <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
-                            Setujui atau tolak sesi konsultasi, atur batas maksimal SKS mahasiswa, dan verifikasi mata kuliah rekognisi pada detail maupun monitoring.
+                            Setujui atau tolak sesi konsultasi, pantau data guru pamong &amp; mahasiswa bimbingan, atur batas maksimal SKS, serta verifikasi mata kuliah rekognisi.
                         </p>
                     </div>
 
@@ -633,12 +627,11 @@
                         <p class="text-xs font-extrabold uppercase text-siamBlue">Panduan 03 &bull; Admin</p>
                         <h3 class="font-extrabold text-base text-siamIndigo">Kelola Data Master &amp; Pemetaan Bimbingan</h3>
                         <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
-                            Atur periode aktif, data master dosen, mahasiswa, sekolah mitra, pemetaan dosen pembimbing, dan rekap rekognisi mata kuliah.
+                            Atur periode aktif, data master dosen, mahasiswa, sekolah mitra, pemetaan dosen pembimbing, rekap akun PDF, dan pengaturan tenggat rekognisi mata kuliah.
                         </p>
                     </div>
                 </div>
             </div>
-
         </section>
     </main>
 
@@ -654,13 +647,54 @@
         </div>
     </footer>
 
+    @auth
+    <!-- ======================== MODAL KONFIRMASI LOG OUT ======================== -->
+    <div id="landing-logout-modal" class="hidden fixed inset-0 z-50 flex items-center justify-center bg-black/50 backdrop-blur-xs p-4">
+        <div class="bg-white rounded-3xl max-w-sm w-full p-6 text-center shadow-2xl border border-amber-200/80 space-y-4">
+            <div class="w-14 h-14 rounded-full bg-amber-100 text-amber-600 flex items-center justify-center mx-auto">
+                <svg class="w-7 h-7" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1" />
+                </svg>
+            </div>
+            <div>
+                <h3 class="text-lg font-extrabold text-siamBlue">Konfirmasi Keluar</h3>
+                <p class="text-xs sm:text-sm text-slate-600 mt-1">Apakah Anda yakin ingin keluar dari halaman ini?</p>
+            </div>
+            <div class="flex items-center justify-center gap-2.5 pt-1">
+                <button
+                    type="button"
+                    onclick="closeLandingLogoutModal()"
+                    class="px-5 py-2.5 rounded-full bg-slate-200 hover:bg-slate-300 text-slate-800 font-bold text-xs sm:text-sm transition-smooth cursor-pointer"
+                >
+                    Batal
+                </button>
+                <form method="POST" action="{{ route('logout') }}" class="inline">
+                    @csrf
+                    <button
+                        type="submit"
+                        class="px-5 py-2.5 rounded-full bg-rose-600 hover:bg-rose-700 text-white font-bold text-xs sm:text-sm transition-smooth cursor-pointer"
+                    >
+                        Ya, Keluar
+                    </button>
+                </form>
+            </div>
+        </div>
+    </div>
+    @endauth
+
     <!-- ======================== JAVASCRIPT INTERAKTIF ======================== -->
     <script>
-        (function () {
-            const isLoggedIn = @json(auth()->check());
-            const primaryActionUrl = @json(auth()->check() ? $dashboardUrl : route('login'));
-            const primaryActionLabel = @json(auth()->check() ? 'Buka Dashboard (' . $roleLabel . ')' : 'Masuk / Login ke SIAM');
+        function openLandingLogoutModal() {
+            const modal = document.getElementById('landing-logout-modal');
+            if (modal) modal.classList.remove('hidden');
+        }
 
+        function closeLandingLogoutModal() {
+            const modal = document.getElementById('landing-logout-modal');
+            if (modal) modal.classList.add('hidden');
+        }
+
+        (function () {
             // 1. Navigasi HP (Drawer)
             const mobileMenuBtn = document.getElementById('mobile-menu-btn');
             const mobileMenuDrawer = document.getElementById('mobile-menu-drawer');
@@ -674,10 +708,12 @@
                 mobileMenuBtn.setAttribute('aria-expanded', String(open));
             }
 
-            mobileMenuBtn.addEventListener('click', function () {
-                const isOpen = mobileMenuDrawer.classList.contains('hidden');
-                setMobileMenu(isOpen);
-            });
+            if (mobileMenuBtn) {
+                mobileMenuBtn.addEventListener('click', function () {
+                    const isOpen = mobileMenuDrawer.classList.contains('hidden');
+                    setMobileMenu(isOpen);
+                });
+            }
 
             document.querySelectorAll('.mobile-nav-item').forEach(function (item) {
                 item.addEventListener('click', function () {
@@ -692,14 +728,15 @@
                     role: 'MAHASISWA',
                     roleLabel: 'Mahasiswa',
                     badgeClass: 'bg-siamBlue/10 text-siamBlue',
-                    title: 'Dashboard Mahasiswa',
-                    route: '/mahasiswa/dashboard',
-                    summary: 'Ringkasan status bimbingan, jumlah sesi disetujui, progres kelayakan cetak kartu, dan ringkasan rekognisi/dokumen.',
+                    title: 'Dashboard Mahasiswa & Data Guru Pamong',
+                    summary: 'Ringkasan status bimbingan, pengisian identitas Guru Pamong sekolah mitra, progres kelayakan cetak kartu, dan ringkasan rekognisi.',
                     features: [
+                        'Menampilkan informasi DPL, Sekolah Mitra, serta tombol tambah/edit data Guru Pamong.',
                         'Menampilkan progres sesi konsultasi disetujui menuju ambang minimal 5 sesi.',
                         'Pintasan menuju pencatatan konsultasi, kartu konsultasi, dokumen, dan rekognisi MK.'
                     ],
                     rules: [
+                        'Data Guru Pamong yang diisi mahasiswa otomatis tersinkronisasi ke halaman Dosen Pembimbing & Admin.',
                         'Status kelayakan cetak kartu konsultasi muncul saat sesi disetujui >= 5.'
                     ]
                 },
@@ -709,7 +746,6 @@
                     roleLabel: 'Mahasiswa',
                     badgeClass: 'bg-siamBlue/10 text-siamBlue',
                     title: 'Konsultasi & Catat Log Bimbingan',
-                    route: '/mahasiswa/konsultasi',
                     summary: 'Daftar riwayat sesi konsultasi mahasiswa beserta form pencatatan log bimbingan baru dan status verifikasi dosen.',
                     features: [
                         'Mencatat tanggal, topik/materi bimbingan, serta catatan sesi.',
@@ -726,7 +762,6 @@
                     roleLabel: 'Mahasiswa',
                     badgeClass: 'bg-siamBlue/10 text-siamBlue',
                     title: 'Kartu Konsultasi & Cetak / PDF',
-                    route: '/mahasiswa/kartu-konsultasi',
                     summary: 'Halaman kartu konsultasi bimbingan yang mengatur akses cetak dan unduh PDF berdasarkan kelayakan sesi disetujui.',
                     features: [
                         'Menampilkan rekap sesi bimbingan yang telah disetujui dosen pembimbing.',
@@ -743,14 +778,13 @@
                     roleLabel: 'Mahasiswa',
                     badgeClass: 'bg-siamBlue/10 text-siamBlue',
                     title: 'Dokumen Pendukung Mahasiswa',
-                    route: '/mahasiswa/dokumen',
                     summary: 'Halaman unggah dan daftar dokumen pendukung asistensi mengajar milik mahasiswa.',
                     features: [
                         'Mengunggah berkas dokumen sesuai format dan ukuran yang diizinkan.',
                         'Melihat daftar dokumen yang sudah terunggah dan mengakses berkas tersimpan.'
                     ],
                     rules: [
-                        'Pastikan storage link aktif dan path file dapat diakses saat pengujian.'
+                        'Berkas yang diunggah mahasiswa dapat ditinjau oleh Dosen Pembimbing.'
                     ]
                 },
                 {
@@ -759,7 +793,6 @@
                     roleLabel: 'Mahasiswa',
                     badgeClass: 'bg-siamBlue/10 text-siamBlue',
                     title: 'Rekognisi Mata Kuliah (Mahasiswa)',
-                    route: '/mahasiswa/rekognisi',
                     summary: 'Halaman pengajuan, daftar, dan pengelolaan mata kuliah rekognisi beserta informasi batas SKS dan status verifikasi.',
                     features: [
                         'Menambah mata kuliah rekognisi dan memantau akumulasi SKS serta batas maksimal SKS.',
@@ -775,7 +808,6 @@
                     roleLabel: 'Dosen Pembimbing',
                     badgeClass: 'bg-emerald-100 text-emerald-900',
                     title: 'Dashboard Dosen Pembimbing',
-                    route: '/dosen/dashboard',
                     summary: 'Ringkasan antrean verifikasi bimbingan, jumlah mahasiswa bimbingan, dan pemantauan rekognisi.',
                     features: [
                         'Akses cepat ke sesi konsultasi yang menunggu verifikasi.',
@@ -791,8 +823,7 @@
                     roleLabel: 'Dosen Pembimbing',
                     badgeClass: 'bg-emerald-100 text-emerald-900',
                     title: 'Mahasiswa Bimbingan & Verifikasi Sesi',
-                    route: '/dosen/mahasiswa-bimbingan',
-                    summary: 'Daftar mahasiswa bimbingan, halaman detail bimbingan per mahasiswa, serta aksi setujui/tolak sesi konsultasi.',
+                    summary: 'Daftar mahasiswa bimbingan, detail bimbingan & info guru pamong per mahasiswa, serta aksi setujui/tolak sesi konsultasi.',
                     features: [
                         'Meninjau log konsultasi tiap mahasiswa dan memberikan keputusan Setujui atau Tolak.',
                         'Melihat rekap sesi disetujui dan kelayakan cetak kartu konsultasi mahasiswa.'
@@ -807,14 +838,13 @@
                     roleLabel: 'Dosen Pembimbing',
                     badgeClass: 'bg-emerald-100 text-emerald-900',
                     title: 'Rekognisi & Batas Maksimal SKS (Dosen)',
-                    route: '/dosen/rekognisi',
                     summary: 'Halaman monitoring rekognisi, detail rekognisi per mahasiswa, pengaturan batas maksimal SKS, dan verifikasi MK.',
                     features: [
                         'Mengatur batas maksimal SKS per mahasiswa dan memantau total SKS disetujui.',
                         'Menyetujui atau menolak mata kuliah rekognisi yang diajukan mahasiswa.'
                     ],
                     rules: [
-                        'Batas maksimal SKS dan akumulasi SKS disetujui harus konsisten antara detail dan monitoring.'
+                        'Batas maksimal SKS dan akumulasi SKS disetujui konsisten antara detail dan monitoring.'
                     ]
                 },
                 {
@@ -823,14 +853,13 @@
                     roleLabel: 'Admin',
                     badgeClass: 'bg-amber-100 text-amber-950',
                     title: 'Dashboard & Master Data Admin',
-                    route: '/admin/dashboard',
-                    summary: 'Pusat pengelolaan data master (akun/pengguna, dosen, mahasiswa, sekolah) dan pemetaan bimbingan asistensi mengajar.',
+                    summary: 'Pusat pengelolaan periode akademik, data master (dosen, mahasiswa, sekolah mitra), dan pemetaan bimbingan asistensi mengajar.',
                     features: [
-                        'Mengelola data master dan relasi pemetaan mahasiswa dengan dosen pembimbing.',
-                        'Menjaga konsistensi data rujukan yang dipakai modul konsultasi dan rekognisi.'
+                        'Mengelola data master, rekap akun PDF, dan pemetaan mahasiswa dengan dosen pembimbing.',
+                        'Memantau data guru pamong sekolah mitra yang telah diinput oleh mahasiswa.'
                     ],
                     rules: [
-                        'Akses khusus role Admin; akses lintas role dari akun non-admin harus ditolak.'
+                        'Akses khusus role Admin; akses lintas role dari akun non-admin ditolak.'
                     ]
                 },
                 {
@@ -839,14 +868,13 @@
                     roleLabel: 'Admin',
                     badgeClass: 'bg-amber-100 text-amber-950',
                     title: 'Rekap & Monitoring Rekognisi Admin',
-                    route: '/admin/rekognisi',
-                    summary: 'Halaman rekapitulasi dan pemantauan data rekognisi mata kuliah di tingkat program/admin.',
+                    summary: 'Halaman pengelolaan daftar mata kuliah rekognisi, pengaturan tenggat waktu pengajuan, dan rekapitulasi PDF.',
                     features: [
-                        'Melihat rekap pengajuan dan status rekognisi mahasiswa.',
-                        'Memeriksa kelengkapan data sebelum rekap akhir atau ekspor.'
+                        'Mengatur daftar mata kuliah rekognisi dan jadwal batas pengajuan mahasiswa.',
+                        'Melihat rekap pengajuan mahasiswa dan mengekspor laporan PDF.'
                     ],
                     rules: [
-                        'Menampilkan data rekap sesuai hak akses Admin.'
+                        'Menampilkan data rekap sesuai periode aktif yang dipilih.'
                     ]
                 }
             ];
@@ -887,9 +915,8 @@
                             '<ul class="space-y-2">' + featuresHtml + '</ul>' +
                         '</div>' +
                         '<div class="p-4 rounded-2xl bg-amber-50 border border-amber-200/90">' +
-                            '<p class="text-xs font-extrabold uppercase tracking-wider text-amber-900 mb-1.5">Aturan &amp; Catatan Uji</p>' +
+                            '<p class="text-xs font-extrabold uppercase tracking-wider text-amber-900 mb-1.5">Aturan &amp; Catatan Sistem</p>' +
                             '<ul class="space-y-1.5">' + rulesHtml + '</ul>' +
-                        '</div>' +
                         '</div>' +
                     '</div>';
             }
@@ -1096,83 +1123,6 @@
             });
 
             renderSksSimulation();
-
-            // 5. Checklist Pra-Hosting Interaktif
-            const checklistItems = [
-                { id: 'chk-env', title: 'Cek .env, Database & storage:link', desc: 'Pastikan konfigurasi environment sesuai server tujuan dan folder storage terhubung.' },
-                { id: 'chk-card', title: 'Uji Kartu Konsultasi (< 5 vs >= 5 Sesi)', desc: 'Periksa tampilan kartu dan cetak/unduh PDF saat sesi disetujui di bawah 5 maupun >= 5 sesi.' },
-                { id: 'chk-sks', title: 'Uji Batas Maksimal SKS & Status Terkunci', desc: 'Ubah batas SKS dosen, cek konsistensi detail & monitoring, serta pastikan MK disetujui terkunci.' },
-                { id: 'chk-edge', title: 'Uji Kasus Batas & Akses Lintas Role', desc: 'Pastikan input kosong/tidak valid ditolak dan akses lintas role dibatasi sesuai hak akses.' },
-                { id: 'chk-sync', title: 'Verifikasi Sinkronisasi Antar-Role', desc: 'Cek pembaruan status konsultasi, dokumen, rekognisi MK, dan sinkronisasi data.' },
-                { id: 'chk-seed', title: 'Siapkan Data Demo Bersih & Backup DB', desc: 'Pastikan data uji rapi, akun uji siap, dan salinan database tersimpan sebelum rilis.' }
-            ];
-
-            const storageKey = 'siam_prehosting_checklist_v1';
-            let checkedIds = [];
-            try {
-                const saved = JSON.parse(localStorage.getItem(storageKey) || '[]');
-                if (Array.isArray(saved)) checkedIds = saved;
-            } catch (e) {
-                checkedIds = [];
-            }
-
-            const checklistContainer = document.getElementById('checklist-container');
-            const checklistCounter = document.getElementById('checklist-counter');
-
-            function saveChecklist() {
-                try {
-                    localStorage.setItem(storageKey, JSON.stringify(checkedIds));
-                } catch (e) {
-                    // Abaikan jika storage tidak tersedia
-                }
-            }
-
-            function renderChecklist() {
-                if (checklistCounter) {
-                    checklistCounter.textContent = checkedIds.length + ' / ' + checklistItems.length + ' Selesai';
-                }
-
-                checklistContainer.innerHTML = checklistItems.map(function (item) {
-                    const done = checkedIds.includes(item.id);
-                    return (
-                        '<button type="button" data-chk-id="' + item.id + '" class="chk-item-btn text-left p-4 rounded-2xl border transition-smooth flex items-start gap-3.5 cursor-pointer ' +
-                            (done ? 'bg-emerald-50/90 border-emerald-300' : 'bg-siamCreamSoft hover:bg-siamCream border-amber-200/80') +
-                        '">' +
-                            '<span class="w-6 h-6 rounded-lg flex items-center justify-center shrink-0 mt-0.5 font-extrabold text-xs ' +
-                                (done ? 'bg-emerald-600 text-white' : 'bg-white border-2 border-slate-300 text-transparent') +
-                            '">&#10003;</span>' +
-                            '<div>' +
-                                '<p class="text-sm font-extrabold ' + (done ? 'line-through text-emerald-950/80' : 'text-siamIndigo') + '">' + item.title + '</p>' +
-                                '<p class="text-xs text-slate-600 mt-0.5 leading-relaxed">' + item.desc + '</p>' +
-                            '</div>' +
-                        '</button>'
-                    );
-                }).join('');
-
-                document.querySelectorAll('.chk-item-btn').forEach(function (btn) {
-                    btn.addEventListener('click', function () {
-                        const id = btn.getAttribute('data-chk-id');
-                        if (checkedIds.includes(id)) {
-                            checkedIds = checkedIds.filter(function (x) { return x !== id; });
-                        } else {
-                            checkedIds.push(id);
-                        }
-                        saveChecklist();
-                        renderChecklist();
-                    });
-                });
-            }
-
-            const resetChecklistBtn = document.getElementById('btn-reset-checklist');
-            if (resetChecklistBtn) {
-                resetChecklistBtn.addEventListener('click', function () {
-                    checkedIds = [];
-                    saveChecklist();
-                    renderChecklist();
-                });
-            }
-
-            renderChecklist();
         })();
     </script>
 </body>

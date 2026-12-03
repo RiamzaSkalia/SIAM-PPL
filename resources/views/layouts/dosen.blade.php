@@ -7,7 +7,7 @@
 
     <!-- Bootstrap 5 CSS -->
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
     <!-- DataTables Bootstrap 5 CSS -->
     <link href="https://cdn.datatables.net/1.13.8/css/dataTables.bootstrap5.min.css" rel="stylesheet">
 
@@ -50,7 +50,7 @@
 
         {{-- SIDEBAR KHUSUS DOSEN --}}
         <aside class="sidebar d-flex flex-column align-items-center py-4 px-3 text-white flex-shrink-0 shadow">
-            {{-- Logo & Judul SIAM (Vertikal di Tengah seperti Admin) --}}
+            {{-- Logo & Judul SIAM --}}
             <div class="text-center mb-4">
                 <i class="bi bi-mortarboard-fill fs-1 text-white d-block mb-1"></i>
                 <h4 class="fw-bold mb-0 text-white">SIAM</h4>
@@ -67,8 +67,8 @@
                 ];
             @endphp
 
-            {{-- Daftar Menu Utama --}}
-            <nav class="w-100 d-flex flex-column gap-3">
+            {{-- Daftar Menu Utama + Menu Bawah (flex-grow-1) --}}
+            <nav class="w-100 flex-grow-1 d-flex flex-column gap-3">
                 @foreach ($menuDosen as $item)
                     @php $active = request()->routeIs($item['route']); @endphp
                     <a href="{{ Route::has($item['route']) ? route($item['route']) : '#' }}"
@@ -78,15 +78,23 @@
                     </a>
                 @endforeach
 
-                {{-- Tombol LOG OUT dengan jarak seperti sidebar admin --}}
-                <form method="POST" action="{{ Route::has('logout') ? route('logout') : '#' }}" class="mt-2">
-                    @csrf
-                    <button type="submit"
-                            class="btn btn-siam-orange w-100 rounded-pill py-2 px-3 shadow-sm"
-                            style="font-size: 13px;">
-                        LOG OUT
-                    </button>
-                </form>
+                {{-- Kelompok Bawah: GANTI PASSWORD & LOG OUT didorong ke paling bawah --}}
+                <div class="mt-auto pt-4 border-top border-white border-opacity-25 d-flex flex-column gap-3">
+                    <a href="{{ Route::has('password.change.form') ? route('password.change.form') : '#' }}"
+                       class="btn w-100 rounded-pill py-2 px-3 shadow-sm {{ request()->routeIs('password.change.*') ? 'btn-siam-active' : 'btn-siam-orange' }}"
+                       style="font-size: 13px;">
+                        GANTI PASSWORD
+                    </a>
+
+                    <form method="POST" action="{{ Route::has('logout') ? route('logout') : '#' }}" class="m-0">
+                        @csrf
+                        <button type="submit"
+                                class="btn btn-siam-orange w-100 rounded-pill py-2 px-3 shadow-sm"
+                                style="font-size: 13px;">
+                            LOG OUT
+                        </button>
+                    </form>
+                </div>
             </nav>
         </aside>
 

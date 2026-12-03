@@ -8,6 +8,8 @@
     {{-- CSS CDN --}}
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+    {{-- DataTables Bootstrap 5 CSS --}}
+    <link rel="stylesheet" href="https://cdn.datatables.net/1.13.8/css/dataTables.bootstrap5.min.css">
     
     <style>
         body { background-color: #fcf8f2; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; overflow-x: hidden; }
@@ -30,6 +32,42 @@
         .btn-action-hapus { background-color: #e52828; color: white; border-radius: 15px; font-size: 12px; font-weight: bold; padding: 3px 15px; border: none; }
         .search-input { background-color: #cbcfef; border: none; border-radius: 20px; padding: 6px 20px; font-size: 14px; width: 300px; max-width: 100%; }
         .btn-tambah { background-color: #00c853; color: white; font-weight: bold; border-radius: 20px; padding: 6px 20px; text-decoration: none; font-size: 14px; display: inline-block; }
+
+        /* Custom Styling DataTables agar selaras dengan tema SIAM */
+        .dataTables_wrapper .dataTables_filter input {
+            background-color: #cbcfef;
+            border: none;
+            border-radius: 20px;
+            padding: 5px 16px;
+            font-size: 14px;
+            margin-left: 8px;
+        }
+        .dataTables_wrapper .dataTables_length select {
+            background-color: #cbcfef;
+            border: none;
+            border-radius: 15px;
+            padding: 4px 28px 4px 12px;
+            font-size: 14px;
+        }
+        .dataTables_wrapper .dataTables_info,
+        .dataTables_wrapper .dataTables_length,
+        .dataTables_wrapper .dataTables_filter {
+            font-size: 13.5px;
+            color: #2b3990;
+            font-weight: 600;
+            margin-bottom: 10px;
+        }
+        .page-item.active .page-link {
+            background-color: #3b31b2 !important;
+            border-color: #3b31b2 !important;
+            color: #fff !important;
+            border-radius: 8px;
+        }
+        .page-link {
+            color: #3b31b2;
+            border-radius: 8px;
+            margin: 0 2px;
+        }
 
         /* Topbar & Overlay Mobile (Tersembunyi di Desktop) */
         .mobile-topbar {
@@ -113,16 +151,6 @@
     @yield('content')
 </div>
 
-{{-- JS CDN --}}
-<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
-
-<script>
-    function toggleSidebar() {
-        document.getElementById('sidebarMenu').classList.toggle('show');
-        document.getElementById('sidebarOverlay').classList.toggle('show');
-    }
-</script>
-
 <!-- MODAL KONFIRMASI LOG OUT -->
 <div class="modal fade" id="logoutModal" tabindex="-1" aria-labelledby="logoutModalLabel" aria-hidden="true">
     <div class="modal-dialog modal-dialog-centered">
@@ -179,13 +207,52 @@
             </div>
         </div>
     </div>
-
-    <script>
-        document.addEventListener("DOMContentLoaded", function () {
-            var setupModal = new bootstrap.Modal(document.getElementById('setupPeriodeModal'));
-            setupModal.show();
-        });
-    </script>
 @endif
+
+{{-- JS CDN (Urutan Wajib: Bootstrap -> jQuery -> DataTables) --}}
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+<script src="https://cdn.datatables.net/1.13.8/js/jquery.dataTables.min.js"></script>
+<script src="https://cdn.datatables.net/1.13.8/js/dataTables.bootstrap5.min.js"></script>
+
+<script>
+    function toggleSidebar() {
+        document.getElementById('sidebarMenu').classList.toggle('show');
+        document.getElementById('sidebarOverlay').classList.toggle('show');
+    }
+
+    $(document).ready(function () {
+        // Otomatis aktifkan DataTables pada tabel yang memiliki class .datatable-siam
+        if ($('.datatable-siam').length > 0) {
+            $('.datatable-siam').DataTable({
+                ordering: false,
+                language: {
+                    search: "🔍 Cari:",
+                    lengthMenu: "Tampilkan _MENU_ data",
+                    info: "Menampilkan _START_ sampai _END_ dari _TOTAL_ data",
+                    infoEmpty: "Menampilkan 0 sampai 0 dari 0 data",
+                    infoFiltered: "(disaring dari _MAX_ total data)",
+                    zeroRecords: "Data tidak ditemukan",
+                    paginate: {
+                        first: "Awal",
+                        last: "Akhir",
+                        next: "›",
+                        previous: "‹"
+                    }
+                },
+            });
+        }
+    });
+</script>
+
+@if($belumAdaPeriode && !request()->routeIs('admin.pengaturan.*'))
+<script>
+    document.addEventListener("DOMContentLoaded", function () {
+        var setupModal = new bootstrap.Modal(document.getElementById('setupPeriodeModal'));
+        setupModal.show();
+    });
+</script>
+@endif
+
 </body>
 </html>

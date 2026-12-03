@@ -29,17 +29,11 @@
 @endif
 
 <div class="p-3" style="background-color: #f7ede2; border-radius: 12px;">
-    <h6 class="fw-bold mb-3"><i class="bi bi-people-fill"></i> Kelola Data Dosen Pembimbing</h6>
-
-    {{-- Filter & Action Bar Responsif --}}
-    <div class="row g-2 align-items-center mb-3">
-        <div class="col-12 col-md-5 col-lg-4">
-            <form action="{{ route('admin.dosen.index') }}" method="GET">
-                <input type="text" name="search" class="search-input w-100" placeholder="🔍 Cari NIP / Nama Dosen.." value="{{ request('search') }}">
-            </form>
-        </div>
+    {{-- Header & Action Bar Responsif --}}
+    <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
+        <h6 class="fw-bold m-0"><i class="bi bi-people-fill"></i> Kelola Data Dosen Pembimbing</h6>
         
-        <div class="col-12 col-md-7 col-lg-8 d-flex flex-wrap align-items-stretch justify-content-md-end gap-2">
+        <div class="d-flex flex-wrap align-items-stretch gap-2">
             <a href="{{ route('admin.dosen.export_pdf') }}" target="_blank" 
                class="btn btn-danger rounded-pill px-3 py-2 fw-bold shadow-sm d-inline-flex align-items-center justify-content-center text-nowrap flex-fill flex-sm-grow-0"
                style="line-height: 1.2;">
@@ -53,9 +47,9 @@
         </div>
     </div>
 
-    {{-- Tabel Responsif (Bisa di-scroll horizontal mulus di HP tanpa terjepit) --}}
+    {{-- Tabel DataTables Responsif --}}
     <div class="table-responsive">
-        <table class="table table-custom align-middle text-center" style="min-width: 780px;">
+        <table class="table table-custom datatable-siam align-middle text-center w-100" style="min-width: 780px;">
             <thead>
                 <tr class="text-nowrap">
                     <th width="5%">No</th>
@@ -67,7 +61,7 @@
                 </tr>
             </thead>
             <tbody>
-                @forelse($dosen as $index => $item)
+                @foreach($dosen as $index => $item)
                 @php
                     $mhsBimbingan = $item->plotting->pluck('mahasiswa')->flatten();
                 @endphp
@@ -96,11 +90,7 @@
                         </div>
                     </td>
                 </tr>
-                @empty
-                <tr>
-                    <td colspan="6" class="py-4 text-center text-muted">Belum ada data dosen.</td>
-                </tr>
-                @endforelse
+                @endforeach
             </tbody>
         </table>
     </div>

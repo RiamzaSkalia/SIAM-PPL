@@ -49,22 +49,6 @@
             background-color: #e2a83e;
             color: #1e1b4b;
         }
-        .btn-pamong {
-            background: rgba(255, 255, 255, 0.25);
-            border: 1px solid rgba(255, 255, 255, 0.6);
-            color: white;
-            border-radius: 20px;
-            padding: 8px 20px;
-            font-weight: 600;
-            font-size: 13px;
-            text-decoration: none;
-            display: inline-block;
-            transition: all 0.2s ease;
-        }
-        .btn-pamong:hover {
-            background: rgba(255, 255, 255, 0.4);
-            color: white;
-        }
         .toggle-password {
             cursor: pointer;
             position: absolute;
@@ -74,9 +58,19 @@
             color: #6c757d;
             z-index: 10;
         }
+        .forgot-link {
+            color: #f7bb53;
+            font-size: 13.5px;
+            text-shadow: 0 1px 3px rgba(0, 0, 0, 0.35);
+            transition: opacity 0.2s ease;
+        }
+        .forgot-link:hover {
+            color: #ffe09e;
+            text-decoration: underline !important;
+        }
     </style>
 </head>
-<body class="d-flex align-items-center justify-content-center py-4">
+<body class="d-flex align-items-center justify-content-center py-4 px-3">
 
 <div class="glass-card text-center">
     <!-- Logo & Title -->
@@ -105,17 +99,18 @@
             <input type="text" name="username" class="form-control form-control-glass" placeholder="NIP / NIM / Username" value="{{ old('username') }}" required>
         </div>
 
-        <div class="mb-4 text-start position-relative">
+        <div class="mb-2 text-start position-relative">
             <input type="password" name="password" id="loginPassword" class="form-control form-control-glass pe-5" placeholder="Password" required>
             <i class="bi bi-eye-slash-fill toggle-password" id="toggleLoginPassword" onclick="togglePasswordVisibility('loginPassword', 'toggleLoginPassword')"></i>
         </div>
 
-        <button type="submit" class="btn btn-login w-100 mb-4 fs-6">MASUK</button>
-
-        <div class="pt-3 border-top border-white border-opacity-25">
-            <p class="text-white-50 mb-2" style="font-size: 12px;">Guru Pamong Belum Punya Akun?</p>
-            <a href="{{ route('pamong.register') }}" class="btn-pamong">Sign In / Daftar Guru Pamong</a>
+        <div class="text-end mb-4">
+            <a href="{{ route('password.request') }}" class="text-decoration-none fw-semibold forgot-link">
+                Lupa Password?
+            </a>
         </div>
+
+        <button type="submit" class="btn btn-login w-100 fs-6">MASUK</button>
     </form>
 </div>
 

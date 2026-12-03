@@ -3,7 +3,9 @@
 namespace App\Http\Controllers\Mahasiswa;
 
 use App\Http\Controllers\Controller;
+use App\Models\GuruPamong;
 use App\Models\Konsultasi;
+use App\Models\Mahasiswa;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 
@@ -25,8 +27,8 @@ class DashboardController extends Controller
         // Perhitungan Sesi & Progress
         $totalSesiValid = (clone $konsultasiQuery)->where('status_validasi', 'disetujui')->count();
         $totalMenunggu = (clone $konsultasiQuery)
-    ->whereIn('status_validasi', ['pending', 'menunggu'])
-    ->count();
+            ->whereIn('status_validasi', ['pending', 'menunggu'])
+            ->count();
         $totalDitolak   = (clone $konsultasiQuery)->where('status_validasi', 'ditolak')->count();
 
         // Persentase progress bimbingan (Target minimum 5 sesi)
@@ -41,6 +43,7 @@ class DashboardController extends Controller
             'persenProgress', 'isEligible', 'konsultasiTerakhir'
         ));
     }
+
     public function halamanKartu()
     {
         $mahasiswa = Auth::user()->mahasiswa;
@@ -96,5 +99,57 @@ class DashboardController extends Controller
         ))->setPaper('a4', 'landscape');
 
         return $pdf->stream('Kartu_Konsultasi_' . $mahasiswa->nim . '.pdf');
+    }
+
+    // Menampilkan halaman tambah/edit Guru Pamong
+    public function formGuruPamong()
+    {
+        $user = Auth::user();
+        $mahasiswa = Mahasiswa::where('user_id', $user->id)->firstOrFail();
+        $plotting = $mahasiswa->plottingBimbingan()->with('sekolah.guruPamong')->first();
+
+        if (!$plotting || !$plotting->sekolah) {
+            return redirect()->route('mahasiswa.dashboard')
+                ->with('error', 'Anda belum diplotting ke Sekolah Mitra oleh Admin. Silakan hubungi Admin terlebih dahulu.');
+        }
+
+        $sekolah = $plotting->sekolah;
+        $guruPamong = $sekolah->guruPamong;
+
+        return view('mahasiswa.guru_pamong_form', compact('mahasiswa', 'sekolah', 'guruPamong'));
+    }
+
+    // Menyimpan atau memperbarui data Guru Pamong
+    public function simpanGuruPamong(Request $request)
+    {
+        $request->validate([
+            'nama_guru_pamong' => 'required|string|max:255',
+            'nip_nik'          => 'nullable|string|max:50',
+            'no_hp'            => 'required|string|max:20',
+        ], [
+            'nama_guru_pamong.required' => 'Nama lengkap Guru Pamong wajib diisi.',
+            'no_hp.required'            => 'Nomor HP / WhatsApp Guru Pamong wajib diisi.',
+        ]);
+
+        $user = Auth::user();
+        $mahasiswa = Mahasiswa::where('user_id', $user->id)->firstOrFail();
+        $plotting = $mahasiswa->plottingBimbingan()->with('sekolah')->first();
+
+        if (!$plotting || !$plotting->sekolah) {
+            return redirect()->route('mahasiswa.dashboard')
+                ->with('error', 'Sekolah penugasan tidak ditemukan.');
+        }
+
+        GuruPamong::updateOrCreate(
+            ['sekolah_id' => $plotting->sekolah->id],
+            [
+                'nama_guru_pamong' => $request->nama_guru_pamong,
+                'nip_nik'          => $request->nip_nik ?? '-',
+                'no_hp'            => $request->no_hp,
+            ]
+        );
+
+        return redirect()->route('mahasiswa.dashboard')
+            ->with('success', 'Data Guru Pamong berhasil disimpan dan otomatis tersinkronisasi dengan DPL & Admin!');
     }
 }

@@ -50,6 +50,7 @@
 <!-- INFO DOSEN, GURU PAMONG & SEKOLAH PENUGASAN -->
 <div class="card card-custom p-3 p-md-4 mb-4" style="background-color: #f7ede2; border-left: 6px solid #3b31b2;">
     <div class="row g-3">
+        <!-- Kolom Kiri: Dosen Pembimbing Lapangan -->
         <div class="col-12 col-md-4 d-flex align-items-center">
             <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" fill="none" stroke="#3b31b2" stroke-width="1.8" viewBox="0 0 24 24" class="me-3 flex-shrink-0" aria-hidden="true">
                 <path stroke-linecap="round" stroke-linejoin="round" d="M15.75 6a3.75 3.75 0 11-7.5 0 3.75 3.75 0 017.5 0zM4.501 20.118a7.5 7.5 0 0114.998 0A17.933 17.933 0 0112 21.75c-2.676 0-5.216-.584-7.499-1.632z" />
@@ -59,15 +60,34 @@
                 <strong class="text-dark fs-6 d-block text-break">{{ $plotting->dosen->nama_dosen ?? 'Belum Di-plotting' }}</strong>
             </div>
         </div>
+
+        <!-- Kolom Tengah: Guru Pamong Sekolah -->
         <div class="col-12 col-md-4 d-flex align-items-center">
             <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" fill="none" stroke="#28a745" stroke-width="1.8" viewBox="0 0 24 24" class="me-3 flex-shrink-0" aria-hidden="true">
                 <path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75L11.25 15 15 9.75M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
             </svg>
             <div class="min-w-0">
                 <small class="text-muted d-block fw-semibold">Guru Pamong Sekolah</small>
-                <strong class="text-dark fs-6 d-block text-break">{{ $plotting->sekolah->guruPamong->nama_guru_pamong ?? 'Belum terdaftar' }}</strong>
+                @if(isset($plotting) && $plotting->sekolah && $plotting->sekolah->guruPamong)
+                    <strong class="text-dark fs-6 d-block text-break">{{ $plotting->sekolah->guruPamong->nama_guru_pamong }}</strong>
+                    <small class="text-muted d-block mb-1" style="font-size: 12px;">
+                        WA: {{ $plotting->sekolah->guruPamong->no_hp ?? '-' }}
+                    </small>
+                    <a href="{{ route('mahasiswa.pamong.form') }}" class="btn btn-warning btn-sm rounded-pill px-3 py-1 fw-bold shadow-sm" style="font-size: 11.5px;">
+                        ✏️ Edit Guru Pamong
+                    </a>
+                @else
+                    <strong class="text-dark fs-6 d-block mb-1">Belum terdaftar</strong>
+                    @if(isset($plotting) && $plotting->sekolah)
+                        <a href="{{ route('mahasiswa.pamong.form') }}" class="btn btn-success btn-sm rounded-pill px-3 py-1 fw-bold shadow-sm" style="font-size: 11.5px;">
+                            + Tambah Data Guru Pamong
+                        </a>
+                    @endif
+                @endif
             </div>
         </div>
+
+        <!-- Kolom Kanan: Sekolah Penugasan -->
         <div class="col-12 col-md-4 d-flex align-items-center">
             <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" fill="none" stroke="#fd7e14" stroke-width="1.8" viewBox="0 0 24 24" class="me-3 flex-shrink-0" aria-hidden="true">
                 <path stroke-linecap="round" stroke-linejoin="round" d="M2.25 21h19.5m-18-18v18m10.5-18v18m6-13.5V21M6.75 6.75h.75m-.75 3h.75m-.75 3h.75m3-6h.75m-.75 3h.75m-.75 3h.75M6.75 21v-3.375c0-.621.504-1.125 1.125-1.125h2.25c.621 0 1.125.504 1.125 1.125V21M3 3h12m-.75 4.5H21m-3.75 3.75h.008v.008h-.008v-.008zm0 3h.008v.008h-.008v-.008zm0 3h.008v.008h-.008v-.008z" />

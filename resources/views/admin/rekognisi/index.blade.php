@@ -53,25 +53,25 @@
     @endif
 
     {{-- Tabel Data Matkul & Mahasiswa Pengaju --}}
-    <div class="table-responsive bg-white rounded-3 shadow-sm overflow-hidden">
-        <table class="table align-middle text-center m-0" style="font-size: 14px;">
-            <thead style="background-color: #536dfe; color: white;">
-                <tr>
-                    <th width="5%" class="py-3">NO</th>
-                    <th width="12%" class="py-3">KODE MK</th>
-                    <th width="25%" class="text-start py-3">NAMA MATA KULIAH</th>
-                    <th width="10%" class="py-3">JUMLAH SKS</th>
-                    <th width="35%" class="text-start py-3">MAHASISWA MENGAJUKAN</th>
-                    <th width="13%" class="py-3">AKSI</th>
+    <div class="table-responsive">
+        <table class="table table-custom datatable-siam align-middle text-center" style="min-width: 850px;">
+            <thead>
+                <tr class="text-nowrap">
+                    <th width="5%">NO</th>
+                    <th width="12%">KODE MK</th>
+                    <th width="25%" class="text-start ps-3">NAMA MATA KULIAH</th>
+                    <th width="10%">JUMLAH SKS</th>
+                    <th width="35%" class="text-start ps-3">MAHASISWA MENGAJUKAN</th>
+                    <th width="13%">AKSI</th>
                 </tr>
             </thead>
             <tbody>
-                @forelse($matkulList as $index => $item)
+                @foreach($matkulList as $index => $item)
                 <tr>
                     <td class="fw-bold">{{ $index + 1 }}</td>
                     <td><span class="fw-bold text-primary">{{ $item->kode_mk }}</span></td>
                     <td class="text-start ps-3 fw-semibold">{{ $item->nama_mk }}</td>
-                    <td>{{ $item->sks }} SKS</td>
+                    <td class="text-nowrap">{{ $item->sks }} SKS</td>
                     <td class="text-start ps-3">
                         @if($item->pengajuan && $item->pengajuan->count() > 0)
                             <div style="max-height: 90px; overflow-y: auto;">
@@ -86,20 +86,16 @@
                             </div>
                             <small class="text-success fw-bold">Total: {{ $item->pengajuan->count() }} Mahasiswa</small>
                         @else
-                            <span class="badge bg-light text-muted border">Belum Ada Pengajuan</span>
+                            <span class="badge bg-secondary">Belum Ada Pengajuan</span>
                         @endif
                     </td>
                     <td>
-                        <button type="button" class="btn btn-sm btn-danger rounded-pill px-3 fw-bold" onclick="openDeleteModal('{{ $item->id }}')">
+                        <button type="button" class="btn-action-hapus" onclick="openDeleteModal('{{ $item->id }}')">
                             🗑️ Hapus
                         </button>
                     </td>
                 </tr>
-                @empty
-                <tr>
-                    <td colspan="6" class="py-5 text-center text-muted">Belum ada mata kuliah rekognisi untuk periode ini. Klik <strong>+ Tambah Matkul Rekognisi</strong> di atas.</td>
-                </tr>
-                @endforelse
+                @endforeach
             </tbody>
         </table>
     </div>

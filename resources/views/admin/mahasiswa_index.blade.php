@@ -29,17 +29,11 @@
 @endif
 
 <div class="p-3" style="background-color: #f7ede2; border-radius: 12px;">
-    <h6 class="fw-bold mb-3"><i class="bi bi-people-fill"></i> Kelola Data Mahasiswa AM</h6>
+    {{-- Header & Action Bar Responsif --}}
+    <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 mb-3">
+        <h6 class="fw-bold m-0"><i class="bi bi-people-fill"></i> Kelola Data Mahasiswa AM</h6>
 
-    {{-- Filter & Action Bar Responsif --}}
-    <div class="row g-2 align-items-center mb-3">
-        <div class="col-12 col-md-5 col-lg-4">
-            <form action="{{ route('admin.mahasiswa.index') }}" method="GET">
-                <input type="text" name="search" class="search-input w-100" placeholder="🔍 Cari NIM / Nama Mahasiswa.." value="{{ request('search') }}">
-            </form>
-        </div>
-
-        <div class="col-12 col-md-7 col-lg-8 d-flex flex-wrap align-items-stretch justify-content-md-end gap-2">
+        <div class="d-flex flex-wrap align-items-stretch justify-content-md-end gap-2">
             <a href="{{ route('admin.mahasiswa.export_pdf') }}" target="_blank" 
                class="btn btn-danger rounded-pill px-3 py-2 fw-bold shadow-sm d-inline-flex align-items-center justify-content-center text-nowrap flex-fill flex-sm-grow-0"
                style="line-height: 1.2;">
@@ -55,7 +49,7 @@
 
     {{-- Tabel Responsif (Scroll Horizontal Mulus di HP) --}}
     <div class="table-responsive">
-        <table class="table table-custom align-middle text-center" style="min-width: 880px;">
+        <table class="table table-custom datatable-siam align-middle text-center" style="min-width: 880px;">
             <thead>
                 <tr class="text-nowrap">
                     <th width="5%">No</th>
@@ -68,7 +62,7 @@
                 </tr>
             </thead>
             <tbody>
-                @forelse($mahasiswa as $index => $item)
+                @foreach($mahasiswa as $index => $item)
                 @php
                     // Ambil data plotting pertama mahasiswa (jika ada)
                     $plot = $item->plotting->first();
@@ -106,11 +100,7 @@
                         </div>
                     </td>
                 </tr>
-                @empty
-                <tr>
-                    <td colspan="7" class="py-4 text-center text-muted">Belum ada data mahasiswa.</td>
-                </tr>
-                @endforelse
+                @endforeach
             </tbody>
         </table>
     </div>

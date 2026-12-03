@@ -30,32 +30,32 @@
         }
 
         /* Sidebar offcanvas-lg: drawer di HP, sidebar tetap di desktop */
-     .sidebar.offcanvas-lg,
-.offcanvas-lg.sidebar {
-    width: 230px;
-    background-color: #3b31b2 !important;
-    color: #ffffff !important;
-    padding: 20px 12px;
-}
+        .sidebar.offcanvas-lg,
+        .offcanvas-lg.sidebar {
+            width: 230px;
+            background-color: #3b31b2 !important;
+            color: #ffffff !important;
+            padding: 20px 12px;
+        }
 
-@media (min-width: 992px) {
-    .sidebar.offcanvas-lg,
-    .offcanvas-lg.sidebar {
-        position: fixed;
-        top: 0;
-        left: 0;
-        min-height: 100vh;
-        z-index: 100;
-        visibility: visible !important;
-        transform: none !important;
-    }
+        @media (min-width: 992px) {
+            .sidebar.offcanvas-lg,
+            .offcanvas-lg.sidebar {
+                position: fixed;
+                top: 0;
+                left: 0;
+                min-height: 100vh;
+                z-index: 100;
+                visibility: visible !important;
+                transform: none !important;
+            }
 
-    .main-content {
-        margin-left: 230px;
-        padding: 35px 40px;
-        width: calc(100% - 230px);
-    }
-}
+            .main-content {
+                margin-left: 230px;
+                padding: 35px 40px;
+                width: calc(100% - 230px);
+            }
+        }
 
         .user-profile-badge {
             background-color: #f7bb53;
@@ -171,7 +171,7 @@
     </div>
 
     <div class="offcanvas-body d-flex flex-column p-0">
-        <!-- NAMA MAHASISWA YANG LOGIN SAMA SEPERTI DESAIN TOMBOL SISI KIRI -->
+        <!-- NAMA MAHASISWA YANG LOGIN -->
         <div class="user-profile-badge">
             {{ Auth::user()->mahasiswa->nama_mahasiswa ?? Auth::user()->name }}
         </div>
@@ -182,10 +182,17 @@
         <a href="{{ route('mahasiswa.kartu') }}" class="nav-btn {{ request()->routeIs('mahasiswa.kartu') ? 'active' : '' }}">Kartu Konsultasi</a>
         <a href="{{ route('mahasiswa.rekognisi.index') }}" class="nav-btn {{ request()->routeIs('mahasiswa.rekognisi.index') ? 'active' : '' }}">Mata Kuliah Rekognisi</a>
         <a href="{{ route('mahasiswa.dokumen.index') }}" class="nav-btn {{ request()->routeIs('mahasiswa.dokumen.index') ? 'active' : '' }}">Upload Dokumen</a>
+        
+        {{-- Kelompok Tombol Bawah (Didorong ke Bawah) --}}
+        <div class="mt-auto pt-4 border-top border-light border-opacity-25">
+            <a href="{{ route('password.change.form') }}" class="nav-btn {{ request()->routeIs('password.change.*') ? 'active' : '' }}">
+                Ganti Password
+            </a>
 
-        <button type="button" class="nav-btn nav-btn-logout" data-bs-toggle="modal" data-bs-target="#logoutModal">
-            LOG OUT
-        </button>
+            <button type="button" class="nav-btn mb-0" data-bs-toggle="modal" data-bs-target="#logoutModal">
+                LOG OUT
+            </button>
+        </div>
     </div>
 </aside>
 
