@@ -10,13 +10,16 @@ class DatabaseSeeder extends Seeder
 {
     public function run(): void
     {
+        $adminUsername = env('ADMIN_USERNAME', 'admin@siam.ac.id');
+        $adminPassword = env('ADMIN_PASSWORD', 'SIAMpilkom!');
+
         User::updateOrCreate(
-            ['username' => 'admin'],
+            ['role' => 'admin'],
             [
                 'name'     => 'Administrator SIAM',
+                'username' => $adminUsername,
                 'email'    => 'admin@siam.ac.id',
-                'password' => Hash::make('admin'), // Password : admin
-                'role'     => 'admin',
+                'password' => Hash::make($adminPassword),
             ]
         );
     }

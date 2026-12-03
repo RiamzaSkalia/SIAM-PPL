@@ -26,7 +26,7 @@
         {{-- Tombol Aksi Kanan (Export PDF Merah, Pengaturan, Tambah) --}}
         <div class="d-flex gap-2">
             <a href="{{ route('admin.rekognisi.export.pdf') }}" target="_blank" class="btn btn-danger rounded-pill px-3 fw-bold shadow-sm d-flex align-items-center">
-                📄 Export PDF
+                📄 REKAP REKOGNISI
             </a>
             <button type="button" class="btn btn-warning rounded-pill px-3 fw-bold text-dark border-0 shadow-sm" data-bs-toggle="modal" data-bs-target="#modalJadwal">
                 ⏱️ Pengaturan Tenggat Waktu

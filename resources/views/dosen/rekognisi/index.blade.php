@@ -8,7 +8,7 @@
         </svg>
         <span>Monitoring Rekognisi Matkul Mahasiswa</span>
     </h3>
-    <p class="text-muted fs-6 m-0 mt-1">Daftar mahasiswa bimbingan yang mengajukan mata kuliah rekognisi</p>
+    <p class="text-muted fs-6 m-0 mt-1">Daftar seluruh mahasiswa bimbingan dan pengaturan batas SKS rekognisi</p>
 </div>
 
 {{-- Alert Notifikasi Error / Success --}}
@@ -30,9 +30,9 @@
     </div>
 @endif
 
-<div class="bg-white rounded-4 shadow-sm p-4">
+<div class="bg-white rounded-4 shadow-sm p-3 p-md-4">
     <div class="table-responsive">
-        <table id="tabelRekognisiMahasiswa" class="table align-middle text-center m-0 w-100" style="font-size: 14px;">
+        <table id="tabelRekognisiMahasiswa" class="table align-middle text-center m-0 w-100" style="font-size: 14px; min-width: 650px;">
             <thead style="background-color: #1e1b4b; color: white;">
                 <tr>
                     <th width="5%" class="py-3">No</th>
@@ -45,11 +45,13 @@
             <tbody>
                 @foreach($mahasiswaList as $idx => $mhs)
                 @php
-                    // Hitung total SKS yang sudah disetujui untuk mahasiswa ini
-                    $totalSks = $mhs->pengajuanRekognisi->where('status', 'Disetujui')->sum(function($item) {
-                        return $item->matkulRekognisi->sks ?? $item->sks;
-                    });
-                    $maxSks = $mhs->max_sks_rekognisi ?? 20; // Default batas maksimal 20 SKS
+                    $jumlahDiajukan = $mhs->pengajuanRekognisi->count();
+                    $totalSks = $mhs->pengajuanRekognisi
+                        ->where('status', 'Disetujui')
+                        ->sum(function ($item) {
+                            return $item->matkulRekognisi->sks ?? $item->sks ?? 0;
+                        });
+                    $maxSks = $mhs->max_sks_rekognisi ?? 20;
                 @endphp
                 <tr>
                     <td class="fw-bold">{{ $idx + 1 }}</td>
@@ -58,21 +60,18 @@
                         <small class="text-muted">NIM: {{ $mhs->nim }}</small>
                     </td>
                     <td>
-                        <span class="badge bg-light text-dark border px-3 py-2">
-                            {{ $mhs->pengajuanRekognisi->count() }} Mata Kuliah
+                        <span class="badge {{ $jumlahDiajukan > 0 ? 'bg-light text-dark border' : 'bg-secondary' }} rounded-pill px-3 py-2">
+                            {{ $jumlahDiajukan }} Matkul
                         </span>
                     </td>
                     <td>
-                        <span class="badge bg-info text-dark px-3 py-2">
-                            {{ $totalSks }} / {{ $maxSks }} SKS
+                        <span class="badge bg-info text-dark rounded-pill px-3 py-2">
+                            <strong>{{ $totalSks }}</strong> / {{ $maxSks }} SKS
                         </span>
                     </td>
                     <td>
-                        <a href="{{ route('dosen.rekognisi.show', $mhs->id) }}" class="btn btn-sm btn-primary rounded-pill px-4 fw-bold shadow-sm d-inline-flex align-items-center gap-1.5">
-                            <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
-                                <path stroke-linecap="round" stroke-linejoin="round" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z" />
-                            </svg>
-                            <span>Kelola &amp; Verifikasi</span>
+                        <a href="{{ route('dosen.rekognisi.show', $mhs->id) }}" class="btn btn-sm btn-primary rounded-pill px-3 py-2 fw-bold shadow-sm text-nowrap">
+                            ⚙️ Atur SKS &amp; Verifikasi
                         </a>
                     </td>
                 </tr>
@@ -86,6 +85,8 @@
 @push('scripts')
 <script>
     $(function () {
+        if ($.fn.DataTable.isDataTable('#tabelRekognisiMahasiswa')) return;
+
         $('#tabelRekognisiMahasiswa').DataTable({
             pageLength: 10,
             lengthMenu: [5, 10, 25, 50],
@@ -97,9 +98,9 @@
                 search: "Cari:",
                 lengthMenu: "Tampilkan _MENU_ data",
                 info: "Menampilkan _START_ sampai _END_ dari _TOTAL_ mahasiswa",
-                infoEmpty: "Belum ada mahasiswa bimbingan yang mengajukan mata kuliah rekognisi.",
+                infoEmpty: "Belum ada mahasiswa bimbingan yang diplotting kepada Anda.",
                 infoFiltered: "(disaring dari _MAX_ total data)",
-                zeroRecords: "Data mahasiswa rekognisi tidak ditemukan",
+                zeroRecords: "Belum ada mahasiswa bimbingan yang diplotting kepada Anda.",
                 paginate: {
                     first: "Awal",
                     last: "Akhir",

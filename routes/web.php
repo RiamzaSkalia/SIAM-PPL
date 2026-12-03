@@ -1,25 +1,24 @@
 <?php
 
-use Illuminate\Support\Facades\Route;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\Route;
 use App\Models\Dosen;
 
 // Controllers
+use App\Http\Controllers\AdminController;
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\PasswordController;
-use App\Http\Controllers\AdminController;
-use App\Http\Controllers\MahasiswaController;
 use App\Http\Controllers\Admin\PengaturanController;
 use App\Http\Controllers\Admin\RekognisiController as AdminRekognisiController;
+use App\Http\Controllers\Dosen\DashboardController as DosenDashboardController;
+use App\Http\Controllers\Dosen\RekognisiController as DosenRekognisiController;
+use App\Http\Controllers\Dosen\VerifikasiController;
 use App\Http\Controllers\Mahasiswa\DashboardController as MahasiswaDashboardController;
+use App\Http\Controllers\Mahasiswa\DokumenController;
 use App\Http\Controllers\Mahasiswa\KonsultasiController;
 use App\Http\Controllers\Mahasiswa\RekognisiController as MahasiswaRekognisiController;
-use App\Http\Controllers\Mahasiswa\DokumenController;
-use App\Http\Controllers\Dosen\DashboardController as DosenDashboardController;
-use App\Http\Controllers\Dosen\VerifikasiController;
-use App\Http\Controllers\Dosen\RekognisiController as DosenRekognisiController;
-use App\Http\Controllers\Pamong\RegisterController;
 
+// Landing Page
 Route::get('/', fn () => view('landing'));
 
 // Auth Routes
@@ -37,18 +36,16 @@ Route::controller(PasswordController::class)->group(function () {
 
 Route::middleware(['auth'])->group(function () {
 
-    // Route Ganti Password (Untuk Mahasiswa & Dosen yang Sudah Login)
+    // Route Ganti Password (Mahasiswa & Dosen)
     Route::controller(PasswordController::class)->group(function () {
         Route::get('/ganti-password', 'showChangeForm')->name('password.change.form');
         Route::post('/ganti-password', 'updatePassword')->name('password.change.update');
     });
 
+    // =========================================================================
     // ADMIN ROUTES
+    // =========================================================================
     Route::prefix('admin')->name('admin.')->group(function () {
-        
-        // Export PDF Rekap Akun Dosen & Mahasiswa
-        Route::get('/dosen/export-akun-pdf', [AdminController::class, 'exportAkunDosenPdf'])->name('dosen.export_pdf');
-        Route::get('/mahasiswa/export-akun-pdf', [AdminController::class, 'exportAkunMahasiswaPdf'])->name('mahasiswa.export_pdf');
 
         // Pengaturan Sistem
         Route::prefix('pengaturan')->name('pengaturan.')->controller(PengaturanController::class)->group(function () {
@@ -59,7 +56,7 @@ Route::middleware(['auth'])->group(function () {
             Route::post('/update', 'updatePengaturan')->name('update');
         });
 
-        // ADMIN ROUTES - REKOGNISI
+        // Master Data Rekognisi
         Route::prefix('rekognisi')->name('rekognisi.')->controller(AdminRekognisiController::class)->group(function () {
             Route::get('/', 'index')->name('index');
             Route::post('/', 'store')->name('store');
@@ -70,9 +67,11 @@ Route::middleware(['auth'])->group(function () {
 
         // Modul Admin Utama
         Route::controller(AdminController::class)->group(function () {
-            // Dashboard & Export
+            // Dashboard & Export PDF
             Route::get('/dashboard', 'dashboard')->name('dashboard');
             Route::get('/pemetaan/pdf', 'exportPemetaanPdf')->name('pemetaan.pdf');
+            Route::get('/dosen/export-akun-pdf', 'exportAkunDosenPdf')->name('dosen.export_pdf');
+            Route::get('/mahasiswa/export-akun-pdf', 'exportAkunMahasiswaPdf')->name('mahasiswa.export_pdf');
 
             // Data Dosen
             Route::get('/dosen', 'indexDosen')->name('dosen.index');
@@ -108,63 +107,72 @@ Route::middleware(['auth'])->group(function () {
         });
     });
 
+    // =========================================================================
     // MAHASISWA ROUTES
+    // =========================================================================
     Route::prefix('mahasiswa')->name('mahasiswa.')->group(function () {
         Route::get('/dashboard', [MahasiswaDashboardController::class, 'index'])->name('dashboard');
 
-        // Route Data Guru Pamong oleh Mahasiswa
+        // Data Guru Pamong
         Route::get('/guru-pamong', [MahasiswaDashboardController::class, 'formGuruPamong'])->name('pamong.form');
         Route::post('/guru-pamong', [MahasiswaDashboardController::class, 'simpanGuruPamong'])->name('pamong.simpan');
 
-        // Route Halaman & Cetak Kartu
+        // Kartu Konsultasi & Cetak PDF
         Route::get('/kartu-konsultasi', [MahasiswaDashboardController::class, 'halamanKartu'])->name('kartu');
         Route::get('/kartu-konsultasi/cetak', [MahasiswaDashboardController::class, 'cetakKartu'])->name('kartu.cetak');
 
-        // Route Konsultasi / Log Bimbingan
+        // Konsultasi / Log Bimbingan
         Route::controller(KonsultasiController::class)->prefix('konsultasi')->name('konsultasi.')->group(function () {
             Route::get('/', 'index')->name('index');
             Route::get('/tambah', 'create')->name('create');
             Route::post('/', 'store')->name('store');
         });
 
-        // Route Mata Kuliah Rekognisi
+        // Mata Kuliah Rekognisi & Cetak PDF
         Route::controller(MahasiswaRekognisiController::class)->prefix('rekognisi')->name('rekognisi.')->group(function () {
-            Route::get('/', 'index')->name('index');              // Halaman Daftar
-            Route::get('/tambah', 'create')->name('create');      // Halaman Form Input
-            Route::post('/', 'store')->name('store');             // Proses Simpan
-            Route::delete('/{id}', 'destroy')->name('destroy');   // Proses Hapus Data
+            Route::get('/', 'index')->name('index');
+            Route::get('/tambah', 'create')->name('create');
+            Route::post('/', 'store')->name('store');
+            Route::get('/cetak-pdf', 'cetakPdf')->name('cetak');
+            Route::delete('/{id}', 'destroy')->name('destroy');
         });
 
-        // Route Upload Dokumen Mahasiswa
+        // Upload Dokumen
         Route::controller(DokumenController::class)->prefix('dokumen')->name('dokumen.')->group(function () {
             Route::get('/', 'index')->name('index');
             Route::post('/', 'store')->name('store');
         });
     });
 
+    // =========================================================================
     // DOSEN ROUTES
+    // =========================================================================
     Route::prefix('dosen')->name('dosen.')->group(function () {
         Route::get('/dashboard', [DosenDashboardController::class, 'index'])->name('dashboard');
 
+        // Verifikasi Konsultasi
         Route::controller(VerifikasiController::class)->prefix('konsultasi')->name('konsultasi.')->group(function () {
             Route::get('/{id}/verify', 'verify')->name('verify');
             Route::post('/{konsultasi}/setujui', 'setujui')->name('setujui');
             Route::post('/{konsultasi}/tolak', 'tolak')->name('tolak');
         });
 
+        // Mahasiswa Bimbingan
         Route::get('/mahasiswa-bimbingan', [DosenDashboardController::class, 'mahasiswaBimbingan'])->name('mahasiswa.bimbingan');
         Route::get('/mahasiswa-bimbingan/{id}', [DosenDashboardController::class, 'detailMahasiswa'])->name('mahasiswa.detail');
         Route::get('/mahasiswa-bimbingan/{id}/cetak', [DosenDashboardController::class, 'cetakKartu'])->name('mahasiswa.cetak');
 
-        // Route Monitoring & Detail Rekognisi Mahasiswa oleh DPL
-        Route::get('/rekognisi', [DosenRekognisiController::class, 'index'])->name('rekognisi.index');
-        Route::put('/rekognisi/update/{id}', [DosenRekognisiController::class, 'update'])->name('rekognisi.update');
-        Route::get('/rekognisi/{mahasiswa_id}', [DosenRekognisiController::class, 'show'])->name('rekognisi.show');
-        Route::put('/rekognisi/{mahasiswa_id}/update-batas', [DosenRekognisiController::class, 'updateBatasSks'])->name('rekognisi.updateBatas');
+        // Monitoring & Verifikasi Rekognisi Mahasiswa
+        Route::controller(DosenRekognisiController::class)->prefix('rekognisi')->name('rekognisi.')->group(function () {
+            Route::get('/', 'index')->name('index');
+            Route::put('/update/{id}', 'update')->name('update');
+            Route::get('/{mahasiswa_id}', 'show')->name('show');
+            Route::put('/{mahasiswa_id}/update-batas', 'updateBatasSks')->name('updateBatas');
+        });
     });
-
 });
 
+// Preview Routes (Development)
 Route::get('/preview-dashboard', function () {
     Auth::loginUsingId(1);
     return redirect()->route('mahasiswa.dashboard');

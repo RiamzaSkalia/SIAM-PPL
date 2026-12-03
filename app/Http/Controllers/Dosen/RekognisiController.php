@@ -1,110 +1,163 @@
 <?php
 
-namespace App\Http\Controllers\Dosen;
+namespace App\Http\Controllers\Mahasiswa;
 
 use App\Http\Controllers\Controller;
+use App\Models\MatkulRekognisi;
+use App\Models\PengajuanRekognisi;
+use App\Models\PengaturanRekognisi;
+use App\Models\PeriodeAkademik;
+use Barryvdh\DomPDF\Facade\Pdf;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
-use App\Models\PengajuanRekognisi;
-use App\Models\PlottingBimbingan;
-use App\Models\Mahasiswa;
+use Illuminate\Support\Facades\Storage;
 
 class RekognisiController extends Controller
 {
-    // 1. Menampilkan daftar mahasiswa bimbingan yang mengajukan rekognisi (dikelompokkan per mahasiswa)
-    // 1. Menampilkan daftar mahasiswa bimbingan yang mengajukan rekognisi (dikelompokkan per mahasiswa)
+    /**
+     * 1. Halaman Daftar Mata Kuliah Rekognisi yang sudah diajukan mahasiswa
+     */
     public function index()
     {
-        $dosen = Auth::user()->dosen;
+        $mahasiswa = Auth::user()->mahasiswa;
+        $periodeAktif = PeriodeAkademik::where('status', 'aktif')->first();
 
-        if (!$dosen) {
-            $mahasiswaList = collect();
-            return view('dosen.rekognisi.index', compact('mahasiswaList'));
-        }
-
-        // Ambil ID plotting bimbingan dosen
-        $plottingIds = PlottingBimbingan::where('dosen_id', $dosen->id)->pluck('id');
-
-        // Ambil daftar mahasiswa bimbingan yang memiliki pengajuan rekognisi
-        $mahasiswaList = Mahasiswa::whereHas('plottingBimbingan', function ($q) use ($plottingIds) {
-                $q->whereIn('plotting_bimbingan.id', $plottingIds);
-            })
-            ->whereHas('pengajuanRekognisi')
-            ->with(['pengajuanRekognisi.matkulRekognisi'])
+        // Ambil daftar pengajuan rekognisi yang sudah dilakukan oleh mahasiswa ini
+        $pengajuanList = PengajuanRekognisi::with('matkulRekognisi')
+            ->where('mahasiswa_id', $mahasiswa->id)
             ->get();
 
-        return view('dosen.rekognisi.index', compact('mahasiswaList'));
+        // Hitung total SKS dari mata kuliah yang diajukan
+        $totalSks = $pengajuanList->sum(function ($item) {
+            return $item->matkulRekognisi->sks ?? 0;
+        });
+
+        return view('mahasiswa.rekognisi.index', compact('pengajuanList', 'totalSks', 'periodeAktif'));
     }
 
-    // 2. Menampilkan detail mata kuliah dan form pengaturan batas SKS untuk 1 mahasiswa tertentu
-    // 2. Menampilkan detail mata kuliah dan form pengaturan batas SKS untuk 1 mahasiswa tertentu
-    public function show($mahasiswa_id)
+    /**
+     * 2. Halaman Form Input / Tambah Pengajuan Rekognisi
+     */
+    public function create()
     {
-        $mahasiswa = Mahasiswa::with(['pengajuanRekognisi.matkulRekognisi'])->findOrFail($mahasiswa_id);
-        
-        // Hitung total SKS yang sudah disetujui dengan mengambil bobot SKS dari relasi matkulRekognisi atau kolom sks
-        $totalSksDisetujui = $mahasiswa->pengajuanRekognisi()
-            ->where('status', 'Disetujui')
-            ->get()
-            ->sum(function ($item) {
-                // Ambil SKS dari master data mata kuliah jika ada, fallback ke kolom pengajuan
-                return $item->matkulRekognisi->sks ?? $item->sks;
-            });
+        $mahasiswa = Auth::user()->mahasiswa;
+        $periodeAktif = PeriodeAkademik::where('status', 'aktif')->first();
 
-        return view('dosen.rekognisi.show', compact('mahasiswa', 'totalSksDisetujui'));
+        // Ambil data mata kuliah rekognisi yang diinput admin pada periode aktif
+        $availableMatkul = $periodeAktif
+            ? MatkulRekognisi::where('periode_id', $periodeAktif->id)->get()
+            : collect();
+
+        $pengaturan = $periodeAktif
+            ? PengaturanRekognisi::where('periode_id', $periodeAktif->id)->first()
+            : null;
+
+        return view('mahasiswa.rekognisi.create', compact('availableMatkul', 'pengaturan'));
     }
 
-    // 3. Menyimpan/Memperbarui batas maksimal total akumulasi SKS untuk mahasiswa tersebut
-    public function updateBatasSks(Request $request, $mahasiswa_id)
+    /**
+     * 3. Menyimpan Data Pengajuan Baru ke Database
+     */
+    public function store(Request $request)
     {
-        $request->validate([
-            'maksimal_sks' => 'required|integer|min:1|max:24',
-        ]);
+        $user = Auth::user();
+        if (!$user || !$user->mahasiswa) {
+            return redirect()->back()->with('error', 'Data profil mahasiswa tidak ditemukan untuk akun ini.');
+        }
+        $mahasiswa = $user->mahasiswa;
 
-        $mahasiswa = Mahasiswa::findOrFail($mahasiswa_id);
-        
-        // Menyimpan batas maksimal SKS ke tabel mahasiswa 
-        // (Pastikan tabel 'mahasiswas' memiliki kolom 'max_sks_rekognisi')
-        $mahasiswa->update([
-            'max_sks_rekognisi' => $request->maksimal_sks,
-        ]);
-
-        return redirect()->back()->with('success', 'Batas maksimal total SKS rekognisi untuk mahasiswa ini berhasil diperbarui.');
-    }
-
-    // 4. Memverifikasi / Menyetujui mata kuliah rekognisi mahasiswa berdasarkan batas SKS
-    public function update(Request $request, $id)
-    {
-        $request->validate([
-            'sks' => 'required|integer|min:1|max:6',
-        ]);
-
-        $pengajuan = PengajuanRekognisi::findOrFail($id);
-        $mahasiswaId = $pengajuan->mahasiswa_id;
-
-        // Ambil batas maksimal SKS mahasiswa (default 20 jika belum diatur)
-        $mahasiswa = Mahasiswa::findOrFail($mahasiswaId);
-        $maksimalSks = $mahasiswa->max_sks_rekognisi ?? 20; 
-
-        // Hitung total SKS yang sudah disetujui sebelumnya (kecuali data yang sedang diedit)
-        $totalSksDisetujui = PengajuanRekognisi::where('mahasiswa_id', $mahasiswaId)
-            ->where('status', 'Disetujui')
-            ->where('id', '!=', $id)
-            ->sum('sks');
-
-        // Cek apakah jika ditambah SKS baru ini melebihi batas maksimal
-        $totalAkhir = $totalSksDisetujui + $request->sks;
-
-        if ($totalAkhir > $maksimalSks) {
-            return redirect()->back()->with('error', "Batas maksimal SKS rekognisi untuk mahasiswa ini adalah {$maksimalSks} SKS. Saat ini sudah disetujui {$totalSksDisetujui} SKS.");
+        try {
+            $request->validate([
+                'matkul_rekognisi_id' => 'required|exists:matkul_rekognisi,id',
+                'bukti_pendukung'     => 'nullable|file|mimes:pdf,doc,docx,jpg,png|max:2048',
+            ]);
+        } catch (\Illuminate\Validation\ValidationException $e) {
+            return redirect()->back()->withErrors($e->validator)->withInput();
         }
 
-        // Jika aman, simpan SKS dan setujui
-        $pengajuan->update([
-            'sks'    => $request->sks,
-            'status' => 'Disetujui',
+        $path = null;
+        if ($request->hasFile('bukti_pendukung')) {
+            $file = $request->file('bukti_pendukung');
+            $originalName = $file->getClientOriginalName();
+            $filename = time() . '_' . $originalName;
+            $path = $file->storeAs('bukti_rekognisi', $filename, 'public');
+        }
+
+        PengajuanRekognisi::create([
+            'mahasiswa_id'        => $mahasiswa->id,
+            'matkul_rekognisi_id' => $request->matkul_rekognisi_id,
+            'bukti_pendukung'     => $path,
+            'status'              => 'Pending',
         ]);
 
-        return redirect()->back()->with('success', 'Jumlah SKS berhasil ditentukan dan pengajuan disetujui.');
+        return redirect()->route('mahasiswa.rekognisi.index')
+            ->with('success', 'Mata kuliah rekognisi beserta bukti pendukung berhasil diajukan!');
+    }
+
+    /**
+     * 4. Membatalkan / Menghapus Pengajuan Rekognisi
+     */
+    public function destroy($id)
+    {
+        $mahasiswa = Auth::user()->mahasiswa;
+
+        $pengajuan = PengajuanRekognisi::where('mahasiswa_id', $mahasiswa->id)->findOrFail($id);
+
+        if ($pengajuan->bukti_pendukung && Storage::disk('public')->exists($pengajuan->bukti_pendukung)) {
+            Storage::disk('public')->delete($pengajuan->bukti_pendukung);
+        }
+
+        $pengajuan->delete();
+
+        return redirect()->route('mahasiswa.rekognisi.index')
+            ->with('success', 'Pengajuan mata kuliah rekognisi berhasil dibatalkan.');
+    }
+
+    /**
+     * 5. Generate & Stream PDF Kartu Rekognisi Mahasiswa
+     */
+    public function cetakPdf()
+    {
+        $user = Auth::user();
+        if (!$user || !$user->mahasiswa) {
+            return redirect()->back()->with('error', 'Data profil mahasiswa tidak ditemukan.');
+        }
+        $mahasiswa = $user->mahasiswa;
+
+        // Ambil periode akademik aktif
+        $periodeAktif = PeriodeAkademik::where('status', 'aktif')->first();
+
+        // Ambil plotting bimbingan untuk mendapatkan data Dosen Pembimbing Lapangan (DPL) & Sekolah
+        $plotting = $mahasiswa->plottingBimbingan()->with(['dosen', 'sekolah'])->first();
+        $dosen = $plotting ? $plotting->dosen : null;
+
+        // Ambil daftar pengajuan mata kuliah rekognisi milik mahasiswa
+        $pengajuanList = PengajuanRekognisi::with('matkulRekognisi')
+            ->where('mahasiswa_id', $mahasiswa->id)
+            ->get();
+
+        // Hitung total SKS disetujui & total SKS diajukan
+        $totalSksDisetujui = $pengajuanList
+            ->filter(fn($item) => strtolower($item->status) === 'disetujui')
+            ->sum(fn($item) => $item->matkulRekognisi->sks ?? $item->sks ?? 0);
+
+        $totalSksDiajukan = $pengajuanList
+            ->sum(fn($item) => $item->matkulRekognisi->sks ?? $item->sks ?? 0);
+
+        // Hitung tahun angkatan otomatis dari 2 digit awal NIM
+        $angkatan = strlen($mahasiswa->nim) >= 2 ? '20' . substr($mahasiswa->nim, 0, 2) : '-';
+
+        $pdf = Pdf::loadView('mahasiswa.rekognisi.cetak_pdf', compact(
+            'mahasiswa',
+            'periodeAktif',
+            'plotting',
+            'dosen',
+            'pengajuanList',
+            'totalSksDisetujui',
+            'totalSksDiajukan',
+            'angkatan'
+        ))->setPaper('a4', 'portrait');
+
+        return $pdf->stream('Kartu_Rekognisi_' . $mahasiswa->nim . '.pdf');
     }
 }

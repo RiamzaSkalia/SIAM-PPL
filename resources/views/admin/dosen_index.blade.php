@@ -37,7 +37,7 @@
             <a href="{{ route('admin.dosen.export_pdf') }}" target="_blank" 
                class="btn btn-danger rounded-pill px-3 py-2 fw-bold shadow-sm d-inline-flex align-items-center justify-content-center text-nowrap flex-fill flex-sm-grow-0"
                style="line-height: 1.2;">
-                📄 Rekap Akun PDF
+                📄 Rekap Akun
             </a>
             <a href="{{ route('admin.dosen.create') }}" 
                class="btn-tambah px-3 py-2 d-inline-flex align-items-center justify-content-center text-nowrap flex-fill flex-sm-grow-0"

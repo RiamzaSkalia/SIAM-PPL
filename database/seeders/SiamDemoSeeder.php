@@ -63,13 +63,6 @@ class SiamDemoSeeder extends Seeder
             'email'      => $userDosen->email,
         ]);
 
-        $gupam = GuruPamong::create([
-            'user_id'          => $userGupam->id,
-            'nip_nik'          => '3271000000000001',
-            'nama_guru_pamong' => $userGupam->name,
-            'no_hp'            => '081234567890',
-        ]);
-
         $mahasiswa = Mahasiswa::create([
             'user_id'        => $userMahasiswa->id,
             'nim'            => '2201001',
@@ -83,7 +76,6 @@ class SiamDemoSeeder extends Seeder
             'periode_id'   => $periode->id,
             'dosen_id'     => $dosen->id,
             'mahasiswa_id' => $mahasiswa->id,
-            'gupam_id'     => $gupam->id,
             'sekolah_id'   => $sekolah->id,
         ]);
 

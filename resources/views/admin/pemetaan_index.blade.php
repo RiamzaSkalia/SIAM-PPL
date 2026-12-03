@@ -60,7 +60,7 @@
             <a href="{{ route('admin.pemetaan.pdf') }}" target="_blank"
                class="btn btn-danger rounded-pill px-3 py-2 fw-bold shadow-sm d-inline-flex align-items-center justify-content-center text-nowrap"
                style="font-size: 13.5px; line-height: 1.2;">
-                📄 Export PDF
+                📄 REKAP PEMETAAN
             </a>
             <a href="{{ route('admin.pemetaan.create') }}" 
                class="btn-tambah px-3 py-2 d-inline-flex align-items-center justify-content-center text-nowrap"

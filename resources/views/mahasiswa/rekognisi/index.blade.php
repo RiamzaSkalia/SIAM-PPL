@@ -39,15 +39,21 @@
 
 @section('content')
 <div class="container-fluid px-3 px-md-4">
-    <!-- Header & Tombol Tambah -->
-    <div class="d-flex flex-column flex-sm-row justify-content-between align-items-stretch align-items-sm-center gap-3 mb-4">
+    <!-- Header & Tombol Aksi -->
+    <div class="d-flex flex-column flex-md-row justify-content-between align-items-stretch align-items-md-center gap-3 mb-4">
         <div>
             <h3 class="fw-bold mb-1 fs-4 fs-md-3" style="color: #2b3990;">Daftar Mata Kuliah Rekognisi</h3>
             <p class="text-muted small fs-md-6 mb-0">
                 Daftar mata kuliah yang Anda ajukan untuk disetarakan dengan kegiatan Asistensi Mengajar pada periode aktif.
             </p>
         </div>
-        <div class="flex-shrink-0">
+        <div class="d-flex flex-column flex-sm-row flex-wrap gap-2 flex-shrink-0">
+            <a href="{{ route('mahasiswa.rekognisi.cetak') }}" target="_blank" class="btn btn-success rounded-pill px-4 py-2 fw-bold shadow-sm w-100 w-sm-auto text-center d-inline-flex align-items-center justify-content-center gap-1.5" style="font-size: 14px;">
+                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M6 9V2h12v7M6 18H4a2 2 0 01-2-2v-5a2 2 0 012-2h16a2 2 0 012 2v5a2 2 0 01-2 2h-2m-12 0h12v4H6v-4z" />
+                </svg>
+                <span>Cetak Kartu Rekognisi (PDF)</span>
+            </a>
             <a href="{{ route('mahasiswa.rekognisi.create') }}" class="btn text-white rounded-pill px-4 py-2 fw-bold shadow-sm w-100 w-sm-auto text-center d-inline-flex align-items-center justify-content-center gap-1.5" style="background-color: #2b3990; border: none; font-size: 14px;">
                 <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true">
                     <path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4" />
