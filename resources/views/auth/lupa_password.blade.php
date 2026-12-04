@@ -120,7 +120,7 @@
         </div>
 
         <div class="mb-3">
-            <label class="form-label form-label-glass">Password Baru <span class="text-warning">*</span></label>
+            <label class="form-label form-label-glass">Password Baru<span class="text-warning">*</span></label>
             <div class="position-relative">
                 <input type="password" name="new_password" id="newPassword" class="form-control form-control-glass pe-5" placeholder="Minimal 6 karakter" required>
                 <i class="bi bi-eye-slash-fill toggle-password" id="toggleNewPassword" onclick="togglePasswordVisibility('newPassword', 'toggleNewPassword')"></i>

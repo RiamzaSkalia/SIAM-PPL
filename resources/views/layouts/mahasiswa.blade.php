@@ -181,7 +181,7 @@
         <a href="{{ route('mahasiswa.konsultasi.index') }}" class="nav-btn {{ request()->routeIs('mahasiswa.konsultasi.index') ? 'active' : '' }}">Riwayat Bimbingan</a>
         <a href="{{ route('mahasiswa.kartu') }}" class="nav-btn {{ request()->routeIs('mahasiswa.kartu') ? 'active' : '' }}">Kartu Konsultasi</a>
         <a href="{{ route('mahasiswa.rekognisi.index') }}" class="nav-btn {{ request()->routeIs('mahasiswa.rekognisi.index') ? 'active' : '' }}">Mata Kuliah Rekognisi</a>
-        <a href="{{ route('mahasiswa.dokumen.index') }}" class="nav-btn {{ request()->routeIs('mahasiswa.dokumen.index') ? 'active' : '' }}">Upload Dokumen</a>
+        <!-- <a href="{{ route('mahasiswa.dokumen.index') }}" class="nav-btn {{ request()->routeIs('mahasiswa.dokumen.index') ? 'active' : '' }}">Upload Dokumen</a> -->
         
         {{-- Kelompok Tombol Bawah (Didorong ke Bawah) --}}
         <div class="mt-auto pt-4 border-top border-light border-opacity-25">

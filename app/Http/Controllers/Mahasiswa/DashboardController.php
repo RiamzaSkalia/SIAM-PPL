@@ -124,7 +124,7 @@ class DashboardController extends Controller
     {
         $request->validate([
             'nama_guru_pamong' => 'required|string|max:255',
-            'nip_nik'          => 'nullable|string|max:50',
+            'nip'          => 'nullable|string|max:50',
             'no_hp'            => 'required|string|max:20',
         ], [
             'nama_guru_pamong.required' => 'Nama lengkap Guru Pamong wajib diisi.',
@@ -144,7 +144,7 @@ class DashboardController extends Controller
             ['sekolah_id' => $plotting->sekolah->id],
             [
                 'nama_guru_pamong' => $request->nama_guru_pamong,
-                'nip_nik'          => $request->nip_nik ?? '-',
+                'nip'          => $request->nip ?? '-',
                 'no_hp'            => $request->no_hp,
             ]
         );
